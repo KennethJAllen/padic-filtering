@@ -12,21 +12,30 @@ Everything in the original specification is built and green: `uv run pytest`
 
 | tier | item | effort | value |
 |---|---|---|---|
-| 1 | **D** — measure, then close, the `C = 0` threshold (Open Problem 1) | 1 session | highest remaining *mathematical* value |
-| 2 | **F** — `f²` composition sanity check | 1 h | cheap probe of `NOTE.md` §7 item 2 |
-| 2 | **H** — fixed-lag smoother | 1 session | the Kalman analogy the write-up promises |
-| 2 | **G2** — does the budget see the degree? | 1–2 sessions | needs package changes |
-| 2 | **I** — SageMath baseline | 1 h + install | first thing a CRV referee asks |
+| 1 | **D** — measure, then close, the `C = 0` threshold (Open Problem 1) | 1 session | **measure half DONE** (2026-07 review pass): `k_C = 2(s+m)(T−2)+m` measured, NOTE.md Conjecture 2.2; the *proof* remains open |
+| 2 | **F** — `f²` composition sanity check | 1 h | cheap probe of `NOTE.md` §7 item 2 — still open |
+| 2 | **H** — fixed-lag smoother | 1 session | **DONE** (NOTE.md Cor 4.7, `exp_fixed_lag.py`); accumulated law `k + sL` beat the prediction |
+| 2 | **G2** — does the budget see the degree? | 1–2 sessions | **cheap half DONE** (NOTE.md Prop 4.8, `exp_degree_budget.py`: no, up to bounded offsets); expensive half (degree-`d` orbits) open |
+| 2 | **I** — SageMath baseline | 1 h + install | first thing a CRV referee asks — still open |
 | 3 | **J** — paper assembly | 2 sessions | unblocked |
-| 4 | deferred: horseshoe regime for compositions; `𝔽_p((T))`; `n > 2`; residue characteristic 2 | — | do not start mid-session |
+| 4 | deferred: horseshoe regime for compositions; `𝔽_p((T))` numerics (`NOTE.md` §7 item 4 records the proof-level transfer); `n > 2`; residue characteristic 2 | — | do not start mid-session |
 
-Suggested session boundaries: **D** alone; then **F + H** together (both are
-about compositions and windows); then **I** if Sage is available, then **J**.
+Also closed in the 2026-07 review pass: Prop 4.4 at `s = 0` is proved
+(NOTE.md Prop 4.6), and Lemma 6.2 is sharpened to `v(J₀₀) ≥ s+m`, which
+repairs Lemma 6.4's base cases (see `docs/VALIDATION.md`).
+
+Suggested session boundaries: **D's proof** alone (the conjectured target is
+now exact); then **F**; then **I** if Sage is available, then **J**.
 D is the one that changes what the paper is *about*.
 
 ---
 
 ## D. Open Problem 1: the exact threshold for `C = 0`
+
+**Status 2026-07: steps 1–2 done** (`exp_c_threshold.py`; NOTE.md
+Conjecture 2.2: `k_C = 2(s+m)(T−2) + m`, failure always `C = 1` at `t = 1`,
+mirrored at `t = T−1` iff `m = 0`). Step 3 — the proof — is open, and the
+target is now exact.
 
 This is the honest remaining gap, and it is *not* what Theorem B′ closes.
 Theorem B′ gives the threshold at which the two passes stop being exact. But
@@ -93,6 +102,11 @@ that caveat.**
 
 ## H. Fixed-lag smoother
 
+**Status 2026-07: done** (`exp_fixed_lag.py`; NOTE.md Cor 4.7). The trailing
+edge holds `k` as predicted below; the accumulated delay-`L` estimate holds
+`k + sL`, *better* than the single-window peak predicted here — see the
+falsification record in the experiment's docstring.
+
 The current smoother is offline: it needs the whole orbit. A lag-`L` window
 gives an *online* filter with bounded memory. With Theorem A in hand the result
 is predictable in advance — state the prediction before running it, as usual.
@@ -110,6 +124,12 @@ promising and has not delivered. One experiment, `exp_fixed_lag.py`, and one
 paragraph in `NOTE.md`.
 
 ## G2. Does the budget see the degree?
+
+**Status 2026-07: the honest intermediate below is done**
+(`exp_degree_budget.py`; NOTE.md Prop 4.8: `j = 2` binds asymptotically, the
+degree enters only through the offsets `v(P^(j)/j!)`). The expensive half —
+actual degree-3 orbits — remains open and still requires the package changes
+scoped below.
 
 G1 — the four-divisor law for degree-`d` companion Jacobians
 `[[0,1],[−δ, P′(y)]]` — is **done**, as `NOTE.md` Corollary 6.6; it fell out of

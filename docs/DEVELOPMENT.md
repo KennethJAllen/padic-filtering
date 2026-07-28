@@ -6,16 +6,18 @@ The code-level invariants are guarded in code now; don't remove the guards.
 ## Running things
 
 ```bash
-uv run pytest                          # 215 tests, ~5 s
-uv run python experiments/run_all.py   # 10 experiments, ~230 s
+uv run pytest                          # 237 tests, ~7 s
+uv run python experiments/run_all.py   # 13 experiments, ~8 min
 uv run python main.py                  # smallest end-to-end demo
 uv run python review_checks.py         # the original review numbers
 ```
 
-Timings: `exp_5_4_certification.py` is ~154 s (10⁴ orbits, by spec) and
-`exp_aperiodic_window.py` ~63 s (length-200 Newton solves); every other script
-is under 7 seconds. When iterating, lower `N_ORBITS` in
-`exp_5_4_certification.py`.
+Timings: `exp_c_threshold.py` is ~250 s (36 bisections plus out-of-sample
+cells, each evaluation a full two-pass run), `exp_5_4_certification.py` ~154 s
+(10⁴ orbits, by spec), `exp_aperiodic_window.py` ~63 s (length-200 Newton
+solves) and `exp_fixed_lag.py` ~40 s; every other script is under 7 seconds.
+When iterating, lower `N_ORBITS` in `exp_5_4_certification.py` or shrink
+`TS` in `exp_c_threshold.py`.
 
 ## Environment
 
@@ -157,14 +159,20 @@ off in the other direction too: measuring the exactness horizons into a scratch
 table before writing them as `==` assertions took two minutes and meant the
 tightening landed first try.
 
-**`NOTE.md` Prop 4.4 at `s = 0` is measured, not proved.** `NOTE.md`'s standing
-hypotheses put `s > 0` (the horseshoe), but §4's computation only consumes the
-divisor law of Cor 3.2, which in `H⁺_II` reads `d₁ = k`, `d₂ = k + mt` — Cor
-3.2 with `s = 0`. Both horizons come out exactly right there, and `exp_5_2`
-relies on it, so it is pinned in
-`test_prop_4_4_also_holds_in_the_attractor_region` and flagged in that test's
-docstring as an empirical extension. Do not quote it as a consequence of
-`NOTE.md` without doing the (probably short) work.
+**`NOTE.md` Prop 4.4 at `s = 0` is now proved** (NOTE.md Prop 4.6; the work
+was short, as suspected: every margin in the §3 inductions is `m + 2s` or
+`2s + m`, still positive at `s = 0` when `m ≥ 1`, and the base cases hold
+verbatim). `exp_5_2` rests on it legitimately now. The hypothesis is
+`0`-admissibility (`v(x) = v(y) = 0`, tangency-free), which is checked per
+orbit — ADP supplies no invariant set for it, and tangencies do occur in
+`H⁺_II` (see the tangency trap above).
+
+**At `s = 0`, small `k` makes the backward threshold unobservable, not
+wrong.** The precision floor is `d₁ ≥ −s = 0`, and for `k` below roughly `4m`
+the backward pass raises `PrecisionExhausted` at the same step that would
+first inflate, so `first_inflation` stays `None` and a naive assertion reads
+as a broken law. Keep `k` comfortably above `4m` when measuring `s = 0`
+horizons (`test_prop_4_4_at_s_0_with_m_2_and_3` documents this).
 
 ## Determinism
 

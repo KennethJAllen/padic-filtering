@@ -29,10 +29,16 @@ precision linear in the window length. §4 determines that budget exactly —
 conjectured `(3s+m)T + s + m` for `m > 0` (§4.5 gives an explicit
 counterexample). Both theorems are proved in full, and every intermediate
 identity was checked numerically before being used (§5, §8). What happens
-*below* that budget is left open and stated as such (Open Problem 1). §6
-extracts the linear-algebra core — a four-divisor theorem for sequences in
+*below* that budget is left open and stated as such (Open Problem 1); the
+threshold at which the conclusion itself fails now has a measured closed form,
+recorded as Conjecture 2.2 with its table, but no proof. §4.6 extends the
+threshold computation to the attractor regime `s = 0` (previously measured
+only), and §4.7 records the fixed-lag corollary: an online filter with lag `L`
+holds `k` digits at bounded memory, and `k + sL` if it reports with delay `L`.
+§6 extracts the linear-algebra core — a four-divisor theorem for sequences in
 `GL₂(Q_p)` obeying two cone axioms, with Theorem A as a corollary — and §7
-lists the remaining generalisation targets.
+lists the remaining generalisation targets, one of which (the degree-`d`
+budget, at the lattice level) is now settled in §4.8.
 
 ---
 
@@ -221,7 +227,29 @@ and the object to track is an inflated divisor pair satisfying a max-recursion
 rather than a product recursion. **The threshold at which `d₁(H_t) ≥ k` fails
 is unknown**, and any claim that the conclusion "degrades gracefully" below
 Theorem B′'s budget should be cited as a conjecture, not as a result of this
-note.
+note. The conjecture now has a precise form:
+
+**Conjecture 2.2 (the `C = 0` threshold; measured, not proved).** Let `k_C(T)`
+be the smallest `k` such that the certified smoothed lattices satisfy
+`d₁(H_t) ≥ k + min((s+m)t, s(T−t))` for every `t` (i.e. `C = 0`) at every
+measured `k′ ≥ k`. Then
+
+```
+    k_C(T) = 2(s+m)(T−2) + m,       equivalently   k_exact − k_C = s(T+1) + m .
+```
+
+The evidence (`experiments/exp_c_threshold.py`, `results/exp_c_threshold.json`):
+exact fit in all 36 cells of a grid over six regimes (`s ∈ {1,2}`,
+`m ∈ {0,1,2}`, `p ∈ {3,5}`; `T = 8 … 32`, each `k_C` found by bisection and the
+boundary then verified by direct scan), and in 7 out-of-sample cells (`T = 6`
+and `48`, `s = 3`, `p = 7`) that played no part in reading off the form. The
+failure profile at `k_C − 1` is the same in every cell: `C = 1` exactly,
+attained at `t = 1` — and also at `t = T−1` precisely when `m = 0`, the
+symmetric case — with the backward pass the one whose inflation reaches the
+binding arm. A sample row: `s = 1, m = 0`: `k_C = 12, 20, 28, 36, 44, 60` at
+`T = 8, 12, 16, 20, 24, 32` against `k_exact = 21, 33, 45, 57, 69, 93`.
+Nothing here is proved; the boundary any proof must reproduce is pinned in
+`tests/test_proof_lemmas.py::test_k_C_boundary_profile`.
 
 ---
 
@@ -639,6 +667,15 @@ so `d₁ > −s` there too. Hence Lemmas 3.1–3.6 apply to the sequence the tra
 actually uses. (Re-reducing the representative modulo its lattice after each
 step moves it within the coset, so this is preserved.)
 
+One point of precision: the forward and backward passes hold *different*
+perturbed representatives of the same true orbit, so `H_t^F` and `H_t^B` are
+Definition 1.2 objects over two different `s`-admissible sequences. Theorem A
+still applies to the pair, because its proof never relates the two passes'
+base points: the forward line consumes only the forward sequence, the backward
+line only the backward one, and the smoothing steps (Lemmas 3.4–3.6) consume
+only the divisor values and the memberships `u_t ∈ C^u`, `w_j ∈ C^s` in the
+*fixed* cones, which each pass supplies on its own.
+
 *Step 2: no step inflates.* By Proposition 4.4, every forward step
 `t → t+1` with `0 ≤ t ≤ T−1` is exact iff `(3s+m)(T−1) ≤ k − m`, and every
 backward step `j → j+1` with `0 ≤ j ≤ T−1` is exact iff `(3s+2m)(T−1) ≤ k`.
@@ -689,6 +726,122 @@ At `k = 63` both passes are clean. For `m = 0` the two rates agree and the
 correction is invisible — which is why it was not caught: every horizon
 measurement made so far had `m = 0` or `s = 0`.
 
+### 4.6 The thresholds in the attractor regime `s = 0`
+
+The standing hypotheses put `s > 0` (the horseshoe), but the computations of
+§3.1–§3.2 and §4.3 survive at `s = 0` unchanged, because every strict
+domination in them is by the margin `m + 2s` or `2s + m`, which is `m` — still
+positive — when `s = 0` and `m ≥ 1`.
+
+**Proposition 4.6.** *Let `m ≥ 1` and let `(v_t)` be `0`-admissible:
+`v(x_t) = v(y_t) = 0` for all `t` (so `2y_t` is a unit — the tangency-free
+condition). Then Lemma 3.1, Corollary 3.2 and Proposition 4.4 hold verbatim
+with `s = 0`: the forward divisors are `(k, k + mt)`, the backward ones
+`(k − mj, k)`, all four projection exponents are as in Corollary 3.2, and the
+step thresholds read*
+
+```
+    forward exact  ⟺  m·t ≤ k − m,        backward exact  ⟺  2m·j ≤ k .
+```
+
+*Proof.* Inspect the inductions. Lemma 3.1's base cases: the rows of
+`M_1 = J_0` have valuations `0` and `min(m, 0) = 0`; the rows of `N_1 = K_T`
+have valuations `min(−m, −m) = −m` (a minimum over entries needs no
+tie-breaking) and `0`. Each induction step dominates by `m + 2s = m > 0` or
+`2s + m = m > 0` exactly as before, so the row valuations, hence the divisors
+and projections, are the `s = 0` substitutions. Lemma 4.3 is regime-free, and
+Proposition 4.4's two computations are literal substitutions. ∎
+
+Two caveats, both sharp. First, the *smoothed* refinement of Lemma 3.4 — every
+minimal vector lies in the cone — genuinely fails at `s = 0` for `H^B` at
+`j = 1`: its proof needs the divisor gap `(2s+m)j` to exceed `s + m`, i.e.
+`mj ≥ m + 1`, false at `j = 1`. The four-divisor law itself is unharmed (it
+consumes only the specific vectors `u_t`, `w_j`), and gives
+`d₁(H_t) = k`, `d₂(H_t) = k + mt`: the smoother is vacuous in this regime,
+`H_t = H_t^F`, which is what `exp_5_3` measures as `F ∩ B = F`. Second, at
+`s = 0` the precision floor is `d₁ ≥ 0`, and for `k` below roughly `4m` the
+backward pass falls through the floor at the same step that would first
+inflate, so the backward threshold is *unobservable* (not wrong) at small `k`.
+Both thresholds are pinned at `m = 1, 2, 3` in `tests/test_proof_lemmas.py`
+(`test_prop_4_4_also_holds_in_the_attractor_region` and
+`test_prop_4_4_at_s_0_with_m_2_and_3`). This closes the gap recorded in
+`docs/DEVELOPMENT.md`: the `s = 0` horizons of `exp_5_2` are now a proved
+consequence of this note, for `0`-admissible tangency-free sequences. What ADP
+does *not* supply here is an invariant set on which `0`-admissibility is a
+theorem (tangencies do occur in `H⁺_II`, e.g. over `Q_5` with `(a,b) = (1,5)`);
+the hypothesis is checked per orbit.
+
+### 4.7 Fixed-lag smoothing (the online corollary)
+
+**Corollary 4.7.** *Fix a lag `L ≥ 2` and `k ≥ (3s+2m)(L−1)`. Suppose each
+point `v_n^true` of an orbit in `J(f)` is measured to `k` digits as it
+arrives. (a) The sliding-window filter that, at time `n`, runs the two passes
+over `[n−L, n]` from the balls at its endpoints reports, for the trailing time
+`n−L`, a certified coset with `d₁ = k` exactly — bounded memory, working
+precision `(3s+2m)(L−1)` independent of the orbit length. (b) The filter that
+reports time `t` with delay `L`, intersecting the certified cosets of the
+windows `[t−L, t]` and `[t, t+L]`, holds*
+
+```
+    d₁ ≥ k + s·L    at every reported time.
+```
+
+*Proof.* (a) is Theorems A and B′ applied to the window, which is an
+`s`-admissible sequence like any other; the trailing edge is the tent's
+endpoint. (b): the two windows' cosets both certify `v_t^true`, so their
+intersection does; that intersection contains the intersection of the forward
+pass from the ball at `t−L` and the backward pass from the ball at `t+L`,
+which is the offline smoother of the length-`2L` window centred at `t`, and
+Theorem A gives `d₁ = k + min((s+m)L, sL) = k + sL` there. Intersecting with
+more certified lattices only raises `d₁`. ∎
+
+Measured (`experiments/exp_fixed_lag.py`, `m = 0, 1, 2`): both statements hold
+with equality — in (b), intersecting all `L+1` covering windows gives
+`d₁ = k + sL` exactly, no more. The equality direction is measured only. Worth
+recording because the first prediction made for (b) — the best single window's
+tent value `k + s(s+m)L/(2s+m)` — was *falsified upward*: the windows ending
+and starting at `t` are sharp in different directions, and their intersection
+reconstructs the centre of the `2L` tent, which is strictly better than any
+single window's interior whenever `L ≥ 2`.
+
+### 4.8 The degree-`d` budget, at the lattice level
+
+For a generalised factor `g(x,y) = (y, P(y) − δx)` with `deg P = d`, the
+Taylor remainder has `d − 1` terms, `(0, P^{(j)}(y)/j! · h_y^j)` forward and
+`((P^{(j)}(x)/j! · h_x^j)/δ, 0)` backward, `j = 2, …, d`, and a step is exact
+iff every term is absorbed. Write `c_j = v(P^{(j)}(y_t)/j!)`, assumed constant
+along the sequence.
+
+**Proposition 4.8.** *Over an `s`-admissible sequence carrying the idealised
+lattices, the `j`-th forward term is absorbed at the step `t → t+1` iff*
+
+```
+    t·((j+1)s + m)  ≤  (j−1)k + c_j − m ,
+```
+
+*and the `j`-th backward term at `j_step → j_step+1` iff
+`j_step·((j+1)s + j·m) ≤ (j−1)k + c_j`. (Hénon is `d = 2`, `c_2 = 0`,
+recovering Proposition 4.4.)*
+
+*Proof.* Identical to Proposition 4.4: the generator has exponent
+`j·w_y + c_j` (resp. `j·w_x + c_j − m`), and the axis exponents `κ`, `λ` are
+those of Lemma 4.3 with Corollary 3.2's values. ∎
+
+Consequently **the budget does not see the degree**: the horizon slope in `k`
+is `(j−1)/((j+1)s+m)` forward and `(j−1)/((j+1)s+jm)` backward, both strictly
+increasing in `j` (the cross-multiplied difference is a positive multiple of
+`2s+m`, resp. `2s`), so for `k` large the `j = 2` term binds and the exchange
+rates stay `3s+m` and `3s+2m`. The degree enters only through the bounded
+offsets `c_j`: a sufficiently divisible `P″` (e.g. `c_2 = 6s+4`) hands the
+binding role to `j = 3` at small `k`, and loses it back once `k` outgrows the
+offset. Both formulas were confirmed as exact predictions of the first failing
+step, term by term, in 162 membership measurements over the six regimes
+(`experiments/exp_degree_budget.py`). What this does **not** cover is actual
+degree-`d` orbits: that needs an invariant set with `v(P′) = −s` (the missing
+horseshoe theorem of §7 item 2), and the tracked-representative argument of
+§4.4 Step 1 redone for it. Those remain open; only the lattice-level horizons
+are proved.
+
 ---
 
 ## 5. What was verified numerically
@@ -731,6 +884,20 @@ One earlier guess — that the forward and backward minimal directions *converge
 at a geometric rate, which would have given the defect-0 statement — was
 measured and is false: the minimal direction tracks the moving orbit point at
 `O(1)` per step. The invariant-cone formulation of Lemma 3.3 replaced it.
+
+*Added in the review pass (2026-07).* The sharp bound `v(J_00) ≥ s + m` of
+Lemma 6.2, the emptiness of the range `−s < v(J_00) < s + m`, and the
+four-divisor law with all four projection exponents on boundary sequences with
+`v(J_00) = s + m` exactly — the case Hénon never exercises and Lemma 6.4's
+original base-case citation silently needed — are pinned in
+`tests/test_cone_axioms.py` over the six regimes. Proposition 4.6's `s = 0`
+thresholds are pinned at `m = 1, 2, 3`; Proposition 4.8's per-term horizons
+were confirmed in 162 term measurements; Corollary 4.7's two fixed-lag laws
+hold with equality at `m = 0, 1, 2`, the second having first been predicted
+too low and falsified upward; and Conjecture 2.2's threshold table is the
+36 + 7 cells described in §2. Two of these began as failed predictions, which
+is the methodology working, and both failures are recorded above rather than
+smoothed over.
 
 ---
 
@@ -789,11 +956,11 @@ The proof needs one preliminary, which is also the finding of Remark 6.7.
 *Let `J = [[a, b], [c, d]] ∈ GL₂(Q_p)` satisfy (H1u), (H1s), (H2). Then*
 
 ```
-    v(b) = 0,      v(d) = −s,      v(a) > −s,      v(c) = m ,
+    v(b) = 0,      v(d) = −s,      v(a) ≥ s + m,      v(c) = m ,
 ```
 
 *which is exactly the valuation pattern of the Hénon companion matrix
-`[[0, 1], [−δ, 2y]]`. Consequently*
+`[[0, 1], [−δ, 2y]]` (there `a = 0`, `v(a) = ∞`). Consequently*
 
 ```
     v(J) = −s,     v(J⁻¹) = −(s+m),     J e₂ ∈ C^u,     J⁻¹ e₁ ∈ C^s .
@@ -838,8 +1005,22 @@ minimum `−(s+m)`, so its **second** coordinate has valuation exactly `0`, i.e.
 does the sum; therefore `v(c) ≤ m`, no tie is possible, and the valuation is
 `v(c)`. Hence `v(c) = m`.
 
+*The value of `v(a)`: (H2) pins it far above `−s`.* With `v(b) = 0` and
+`v(c) = m` now exact, `v(bc) = m`, while `v(ad) = v(a) − s`. If `v(a) < s + m`
+then `v(ad) < m = v(bc)`, the two terms of `det J = ad − bc` cannot tie, and
+`v(det J) = v(a) − s < m`, contradicting (H2). Hence `v(a) ≥ s + m` (with
+`a = 0`, `v(a) = ∞`, allowed). The bound is attained: `v(a) = s + m` is
+admissible whenever the leading terms of `ad` and `bc` do not cancel to order
+`> m`. This step matters — the interval `−s < v(a) < s + m` that the cone
+analysis alone leaves open is *empty*, and Lemma 6.4's base cases below
+consume exactly that: the top row of `M_1 = J_0` has valuation `min(v(a), 0)`,
+which is the claimed `0` only because `v(a) ≥ s + m > 0`, and the bottom row
+of `N_1 = J⁻¹` has valuation `−m + min(m, v(a))`, which is the claimed `0`
+only because `v(a) ≥ m`. (The weaker `v(a) > −s`, which is all the cone
+analysis gives, is insufficient for both as soon as `s ≥ 2`, resp. `m ≥ 1`.)
+
 The consequences are immediate: `v(J) = min(v(a), 0, m, −s) = −s` because
-`m ≥ 0 > −s` and `v(a) > −s`; `v(J⁻¹) = −m + min(−s, 0, m, v(a)) = −(s+m)`;
+`m ≥ 0 > −s` and `v(a) ≥ s + m > −s`; `v(J⁻¹) = −m + min(−s, 0, m, v(a)) = −(s+m)`;
 `Je₂ = (b, d)` has gap `0 − (−s) = s`; and `J⁻¹e₁ = (d, −c)/det J` has
 coordinate valuations `−(s+m)` and `0`, gap `s+m`. ∎
 
@@ -900,11 +1081,19 @@ the rows of `M_{t+1} = J_t M_t` are `aR + bS` and `cR + dS`. For the first,
 `v(S) = −st` the second term strictly dominates and the row valuation is
 exactly `−st`. For the second, `v(cR) ≥ m − s(t−1)` and `v(dS) = −s(t+1)`,
 separated by `m + 2s > 0`, so it is exactly `−s(t+1)`. The base case `t = 1` is
-Lemma 6.2's shape read off `M_1 = J_0`. Backward, the rows of
+Lemma 6.2's shape read off `M_1 = J_0` — *including* the sharp bound
+`v(a) ≥ s + m`: the top row `(a, b)` has valuation `min(v(a), 0)`, which is
+`0 = −s(t−1)` because `v(a) > 0`, and not merely because `v(a) > −s`, which
+would allow a negative top-row valuation for `s ≥ 2`. Backward, the rows of
 `N_{j+1} = J_{T−j−1}⁻¹N_j` are `(dR − bS)/det` and `(−cR + aS)/det`; the first
 has terms of valuations `−(s+m)(j+1)` and `−m − (s+m)(j−1)`, separated by
 `2s + m > 0`; the second has `v(cR/det) = −(s+m)j` and
-`v(aS/det) > −(s+m)j`. The projection statements follow as in Corollary 3.2,
+`v(aS/det) > −(s+m)j`. The backward base case `j = 1` reads the rows off
+`N_1 = J_{T−1}⁻¹ = (det)⁻¹[[d, −b], [−c, a]]`: the top row has valuation
+`−m + min(−s, 0) = −(s+m)` as claimed, and the bottom row
+`−m + min(m, v(a)) = 0` — again by the sharp bound, since `v(a) ≥ s + m ≥ m`,
+where `v(a) > −s` alone would allow `−m + v(a) < 0` whenever `m ≥ 1`. The
+projection statements follow as in Corollary 3.2,
 `pr_x` being generated by the top row and `pr_y` by the bottom row. ∎
 
 This matters because §4's budget is computed from the projection exponents, not
@@ -949,7 +1138,12 @@ is not proved here.
 Theorem C is stated for arbitrary matrices, but Lemma 6.2 shows the axioms are
 not as permissive as that sounds: any admissible `J` has the valuation shape of
 a Hénon companion matrix, with all four entries free but their valuations
-pinned. The generalisation is therefore not "the law needs nothing about
+pinned — `v(b) = 0`, `v(d) = −s`, `v(c) = m` exactly, and `v(a) ≥ s + m`, the
+corner Hénon fills with `a = 0`. The lower bound on `v(a)` is forced by (H2),
+not by the cones, and it is exactly what the row induction of Lemma 6.4
+consumes; the boundary case `v(a) = s + m`, which no Hénon Jacobian
+exercises, is covered by
+`tests/test_cone_axioms.py::test_boundary_v_a_sequences_satisfy_law_and_projections`. The generalisation is therefore not "the law needs nothing about
 Hénon"; it is "the law needs nothing about Hénon beyond a valuation shape that
 the cone axioms themselves force". What is genuinely gained is the removal of
 *orbit* structure — nothing relates consecutive `J_t`, so §3's `s`-admissibility
@@ -992,12 +1186,25 @@ the companion Jacobians of any degree. The remaining targets:
    a version of §6 in which the cone moves from step to step. What is genuinely
    missing is an ADP-style horseshoe theorem for such compositions; a cheaper
    intermediate is `f^n` for a single `f`, where the regime is inherited.
-3. **Degree `d` budget.** For `deg P = d` the membership condition involves
-   `j·w` for `j = 2, …, d`; the binding constraint is conjecturally still
-   `j = 2`, so the exchange rate would stay `2s + (rise rate)` and not see the
-   degree. This is cheap to test before proving.
-4. **Portable extensions.** The whole argument is valuation-theoretic, so
-   equal characteristic `F_p((T))` should transfer verbatim. Dimension `n > 2`
+3. **Degree `d` budget.** Settled at the lattice level: Proposition 4.8 gives
+   the per-term horizons exactly, `j = 2` binds asymptotically in `k` (the
+   horizon slope is increasing in `j`), and the budget does not see the
+   degree except through the bounded coefficient offsets `c_j = v(P^{(j)}/j!)`.
+   What remains open is the map-level statement for genuine degree-`d`
+   orbits, which waits on the horseshoe theorem of item 2.
+4. **Portable extensions.** The whole argument is valuation-theoretic, and by
+   inspection it transfers: every step of §3, §4 and §6 uses only that `v` is
+   a discrete valuation on a complete field (completeness enters once, in
+   Lemma 4.2's fixed point), Hermite/SNF theory for lattices over the
+   valuation ring, and — in the Hénon computations only — `v(2) = 0`. So
+   Theorem C holds over any complete discretely valued field with value group
+   `Z`, with no restriction on the residue characteristic, and Theorems A and
+   B′ hold whenever the residue characteristic is `≠ 2`, in particular over
+   `F_p((T))` for odd `p`. Two honest caveats: the non-vacuity input (an ADP
+   horseshoe) is only known over `Q_p`, so off `Q_p` the `s`-admissibility
+   hypothesis has no supplied instances; and the accompanying package computes
+   in `Q_p` only, so this transfer is *proof inspection, not a verbatim rerun
+   of the numerics*. Dimension `n > 2`
    replaces (H1) by an `(n_u, n_s)` Newton-polygon splitting and the row
    induction by a block induction — heavy bookkeeping, no visible conceptual
    obstacle. Residue characteristic 2 is open in ADP already (`|2y|`
@@ -1027,7 +1234,7 @@ membership test of Definition 4.1. All arithmetic is `int`/`Fraction`.
   (H2) on the generated matrices before asserting any conclusion, and then
   checks Theorem C's four divisors and defect, Lemma 6.2's valuation shape and
   its consequences, and Lemma 6.4's projection exponents.
-- `uv run python experiments/run_all.py` reruns all ten measurements. Each
+- `uv run python experiments/run_all.py` reruns all thirteen measurements. Each
   writes a figure and a JSON record carrying every parameter and every per-step
   number, both under `results/`.
 
@@ -1043,6 +1250,9 @@ membership test of Definition 4.1. All arithmetic is `int`/`Fraction`.
   | `exp_5_3_smoother.py` | whether the backward pass recovers the lost direction, by regime |
   | `exp_probabilistic.py` | a separate 1D noisy-digit experiment: measures on the depth-`k` `p`-ary tree, not lattices |
   | `exp_5_6_baseline.py` | cross-check against `review_checks.py`, an independent implementation; records the optional SageMath comparison that is not run here |
+  | `exp_c_threshold.py` | the `k_C` bisection behind Conjecture 2.2, with the boundary scans |
+  | `exp_fixed_lag.py` | Corollary 4.7's two fixed-lag laws, including the falsified first prediction |
+  | `exp_degree_budget.py` | Proposition 4.8's per-term horizons and the binding-`j` map |
 
 Two implementation facts are worth stating because they are not optional.
 First, the coset representative must be reduced modulo its own lattice at every

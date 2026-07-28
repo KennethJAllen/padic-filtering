@@ -27,6 +27,9 @@ SCRIPTS = [
     ("§4.6 probabilistic (1D, noisy digits)", "exp_probabilistic.py"),
     ("THEOREM.md §3: the constant C", "exp_theorem.py"),
     ("THEOREM.md §5.3: aperiodic windows", "exp_aperiodic_window.py"),
+    ("Open Problem 1: the k_C threshold", "exp_c_threshold.py"),
+    ("item H: fixed-lag smoother", "exp_fixed_lag.py"),
+    ("item G2 (cheap half): degree budget", "exp_degree_budget.py"),
 ]
 
 

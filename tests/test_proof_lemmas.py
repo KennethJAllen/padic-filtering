@@ -428,13 +428,13 @@ def test_k_C_boundary_profile(p, alpha, delta):
 
 @pytest.mark.parametrize("k", [6, 9, 12, 24])
 def test_prop_4_4_also_holds_in_the_attractor_region(k):
-    """Empirical extension: Prop 4.4's horizons hold verbatim at ``s = 0``.
+    """Prop 4.4's horizons hold verbatim at ``s = 0`` -- now proved.
 
-    NOTE.md's standing hypotheses put ``s > 0`` (the horseshoe), but its §4
-    computation only consumes the divisor law of Cor 3.2, which in ``H+_II``
-    reads ``d1(H_t^F) = k``, ``d2 = k + mt`` -- i.e. Cor 3.2 with ``s = 0``.
-    So the same thresholds should apply, and they do.  This is measured, not
-    proved; `exp_5_2_horizon.py` relies on it, so it is pinned here.
+    Formerly an empirical extension; NOTE.md Prop 4.6 proves it for
+    0-admissible tangency-free sequences with ``m >= 1`` (every margin in the
+    §3 inductions is ``m + 2s`` or ``2s + m``, still positive at ``s = 0``).
+    ``exp_5_2_horizon.py`` relies on it, so it stays pinned here, and the
+    ``m = 2, 3`` cases are pinned in the test below.
     """
     from padic_filtering.params import ATTRACTOR_3ADIC
     from padic_filtering.precision import perturb, run_backward, run_forward

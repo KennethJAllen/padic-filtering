@@ -165,14 +165,34 @@ their Jacobian sequences whenever the factors share one `(s, m)`. The missing
 ingredient there is dynamical, not linear-algebraic: an ADP-style horseshoe
 theorem for compositions.
 
-**Open Problem 1, stated as open.** Below Theorem B′'s budget some step
-inflates and the certified lattices become strictly larger than the idealised
-ones. Numerically the *conclusion* `d₁(H_t) ≥ k` survives well past that point,
-because early inflation lands where the other arm of the tent is binding. I
-have no proof of this and the threshold at which it fails is unknown: past the
-first inflation the lattices are no longer Jacobian products and the inductions
-break. Any claim that the result "degrades gracefully" below the budget is a
-conjecture, and I would like it read as one.
+**Three smaller results from the review pass**, each in `NOTE.md` §4 with its
+tag. *Proved:* the threshold computation extends verbatim to the attractor
+regime `s = 0`, `m ≥ 1` (Prop 4.6 — previously this was measured only, and
+`exp_5_2` depended on it). *Proved:* a lag-`L` sliding window gives an online
+filter at bounded memory that reports `k` digits at the trailing edge, and
+`k + sL` digits if it reports with delay `L` (Cor 4.7; the equality direction
+of the second law is measured only, and the value `k + sL` is *better* than
+the single-window tent peak first predicted — the overlapping windows are
+sharp in different directions). *Proved at the lattice level:* the degree-`d`
+budget does not see the degree — the `j = 2` Taylor term binds asymptotically,
+so the exchange rates stay `3s+m` and `3s+2m`, with the degree entering only
+through bounded coefficient offsets (Prop 4.8); the map-level statement for
+genuine degree-`d` orbits still needs the missing horseshoe theorem.
+
+**Open Problem 1, stated as open — now with a measured target.** Below
+Theorem B′'s budget some step inflates and the certified lattices become
+strictly larger than the idealised ones. Numerically the *conclusion*
+`d₁(H_t) ≥ k` survives well past that point, because early inflation lands
+where the other arm of the tent is binding. The threshold at which it fails
+now has a measured closed form (`NOTE.md` Conjecture 2.2):
+`k_C = 2(s+m)(T−2) + m`, i.e. `s(T+1) + m` below the exactness budget — an
+exact fit in all 36 grid cells and 7 out-of-sample cells, with a completely
+systematic failure profile (`C = 1` at `t = 1`, mirrored at `t = T−1` exactly
+when `m = 0`). I have no proof of any of this: past the first inflation the
+lattices are no longer Jacobian products and the inductions break. Any claim
+that the result "degrades gracefully" below the budget is a conjecture, and I
+would like it read as one — but it is now a conjecture with a boundary a proof
+must reproduce.
 
 ## 4. Certified versus measured
 
@@ -192,8 +212,9 @@ was relied on. The four-divisor law was confirmed as an equality (`C = 0`, not
 a bound) with defect `0` throughout, over periods 1–20, `T = 4…100`,
 `k = 0…194`, `p ∈ {3,5,7,11}`, `s ∈ {1,2,3}`, `m ∈ {0,1,2}`; periodicity was
 ruled out as an artefact on 15 windows cut from random length-200 itineraries.
-The repository runs 215 unit tests and ten experiments, each writing a figure
-and a JSON record of every parameter and per-step number.
+The repository runs 237 unit tests and thirteen experiments, each writing a
+figure and a JSON record of every parameter and per-step number; a full rerun
+reproduces every committed JSON byte-for-byte up to its timestamp.
 
 ![theorem](../results/exp_theorem.png)
 
@@ -231,16 +252,22 @@ Concretely, in decreasing order of how much a second opinion would change what
 I do next:
 
 1. **Is Theorem C stated at the right level?** Given that the cone axioms force
-   the companion valuation shape (Remark 6.7), is the generalisation worth
-   presenting as a theorem about matrix sequences, or is it more honest as a
-   remark inside the Hénon proof? This decides what the paper is about.
-2. **Open Problem 1** — is the sub-budget regime worth attacking, and does the
-   max-recursion on inflated divisor pairs look tractable to you, or is the
-   right move to state the budget as a hypothesis and stop?
+   the companion valuation shape — now sharpened: they pin `v(J₀₀) ≥ s+m`, not
+   just `> −s` (`NOTE.md` Lemma 6.2) — is the generalisation worth presenting
+   as a theorem about matrix sequences, or is it more honest as a remark
+   inside the Hénon proof? This decides what the paper is about.
+2. **Conjecture 2.2** — the sub-budget threshold now has an exact measured
+   form, `k_C = 2(s+m)(T−2) + m`, with a systematic failure profile (`C = 1`
+   at `t = 1`). Does the max-recursion on inflated divisor pairs look
+   tractable to you, given a target this clean, or is the right move to
+   publish the budget as a hypothesis and the threshold as a conjecture with
+   its table?
 3. **Venue and framing.** The filtering framing is what makes the result
    legible to a computational-algebra audience, and irrelevant to a dynamics
    audience. Res. Number Theory, an LMS JCM-style venue, and ISSAC all look
-   plausible and want different framings.
+   plausible and want different framings. The fixed-lag corollary (hold
+   `k + sL` digits online, forever, at bounded memory) is the most
+   filtering-shaped statement the project now has, if that framing leads.
 4. **Is the CRV literature really silent on this?** A negative literature
    result is the kind of thing a second pair of eyes catches. If a p-adic
    two-sided or smoother-like construction exists somewhere, I would rather
