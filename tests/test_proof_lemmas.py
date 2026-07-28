@@ -372,6 +372,60 @@ def test_budget_threshold_is_an_iff(p, alpha, delta, win):
         assert below[1] is not None, "for m > 0 the backward pass must bind first"
 
 
+@pytest.mark.parametrize("p,alpha,delta", REGIMES)
+def test_k_C_boundary_profile(p, alpha, delta):
+    """The measured C = 0 threshold (Open Problem 1), pinned at one window size.
+
+    CONJECTURE, not a theorem (exp_c_threshold.py has the full table): the
+    certified tent survives inflation down to ``k_C = 2(s+m)(T-2) + m``, which
+    sits ``s(T+1) + m`` below Theorem B''s exactness budget.  Pinned here at
+    ``T = 8`` per regime, in both directions and with the failure profile:
+
+      * at ``k_C`` some step inflates (we are below k_exact) yet ``C = 0``;
+      * at ``k_C - 1``, ``C = 1`` exactly, attained at ``t = 1`` (and at
+        ``t = T-1`` too precisely when ``m = 0``, the symmetric case).
+
+    If this fails after a code change, the graceful-degradation data the
+    conjecture rests on has moved, and NOTE.md Open Problem 1 must be updated.
+    """
+    from padic_filtering.henon import truth_precision
+    from padic_filtering.precision import (perturb, run_backward, run_forward,
+                                           run_smoother)
+
+    hen = Henon.from_c(p, fixed_point_c(p, delta, alpha), delta)
+    s, m = hen.s, hen.m
+    win = 8
+    k_C = 2 * (s + m) * (win - 2) + m
+    prec = 6 * (k_C + win * (s + m)) + 300
+    rng = random.Random(7)
+    X = periodic_orbit(hen, "".join(rng.choice("+-") for _ in range(L)), prec)
+    tp = truth_precision(hen, prec)
+    truth = truth_orbit(hen, X, win, prec)
+    tent = [min((s + m) * t, s * (win - t)) for t in range(win + 1)]
+
+    def profile(k):
+        H0 = Lattice.ball(p, k)
+        fwd = run_forward(hen, perturb(truth[0], H0, random.Random(1)), H0,
+                          truth, win, tp)
+        bwd = run_backward(hen, perturb(truth[win], H0, random.Random(2)), H0,
+                           truth, win, tp)
+        assert fwd.exhausted_at is None and bwd.exhausted_at is None
+        sm = run_smoother(fwd, bwd, truth, tp)
+        gaps = {t: k + tent[t] - d1 for t, d1 in zip(sm.times, sm.d1())}
+        inflated = (fwd.first_inflation is not None
+                    or bwd.first_inflation is not None)
+        return gaps, inflated
+
+    gaps, inflated = profile(k_C)
+    assert inflated, "k_C must lie strictly below the exactness budget"
+    assert set(gaps.values()) == {0}, f"C > 0 at the conjectured k_C: {gaps}"
+
+    gaps, _ = profile(k_C - 1)
+    assert max(gaps.values()) == 1, f"expected C = 1 at k_C - 1: {gaps}"
+    violated = sorted(t for t, g in gaps.items() if g > 0)
+    assert violated == ([1, win - 1] if m == 0 else [1]), gaps
+
+
 @pytest.mark.parametrize("k", [6, 9, 12, 24])
 def test_prop_4_4_also_holds_in_the_attractor_region(k):
     """Empirical extension: Prop 4.4's horizons hold verbatim at ``s = 0``.
