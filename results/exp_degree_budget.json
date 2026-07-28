@@ -1,0 +1,1789 @@
+{
+  "seed": 20260726,
+  "T": 30,
+  "ks": [
+    12,
+    30,
+    60
+  ],
+  "cases": [
+    {
+      "p": 3,
+      "s": 1,
+      "m": 0,
+      "k": 12,
+      "profile": "monic cubic",
+      "terms": [
+        {
+          "j": 2,
+          "c_j": -1,
+          "fwd_first_failing": 4,
+          "bwd_first_failing": 4
+        },
+        {
+          "j": 3,
+          "c_j": 0,
+          "fwd_first_failing": 7,
+          "bwd_first_failing": 7
+        }
+      ],
+      "binding_fwd": 2,
+      "binding_bwd": 2
+    },
+    {
+      "p": 3,
+      "s": 1,
+      "m": 0,
+      "k": 12,
+      "profile": "monic quartic",
+      "terms": [
+        {
+          "j": 2,
+          "c_j": -2,
+          "fwd_first_failing": 4,
+          "bwd_first_failing": 4
+        },
+        {
+          "j": 3,
+          "c_j": -1,
+          "fwd_first_failing": 6,
+          "bwd_first_failing": 6
+        },
+        {
+          "j": 4,
+          "c_j": 0,
+          "fwd_first_failing": 8,
+          "bwd_first_failing": 8
+        }
+      ],
+      "binding_fwd": 2,
+      "binding_bwd": 2
+    },
+    {
+      "p": 3,
+      "s": 1,
+      "m": 0,
+      "k": 12,
+      "profile": "flat cubic",
+      "terms": [
+        {
+          "j": 2,
+          "c_j": 0,
+          "fwd_first_failing": 5,
+          "bwd_first_failing": 5
+        },
+        {
+          "j": 3,
+          "c_j": 0,
+          "fwd_first_failing": 7,
+          "bwd_first_failing": 7
+        }
+      ],
+      "binding_fwd": 2,
+      "binding_bwd": 2
+    },
+    {
+      "p": 3,
+      "s": 1,
+      "m": 0,
+      "k": 12,
+      "profile": "divisible P'' cubic",
+      "terms": [
+        {
+          "j": 2,
+          "c_j": 10,
+          "fwd_first_failing": 8,
+          "bwd_first_failing": 8
+        },
+        {
+          "j": 3,
+          "c_j": 0,
+          "fwd_first_failing": 7,
+          "bwd_first_failing": 7
+        }
+      ],
+      "binding_fwd": 3,
+      "binding_bwd": 3
+    },
+    {
+      "p": 3,
+      "s": 1,
+      "m": 0,
+      "k": 30,
+      "profile": "monic cubic",
+      "terms": [
+        {
+          "j": 2,
+          "c_j": -1,
+          "fwd_first_failing": 10,
+          "bwd_first_failing": 10
+        },
+        {
+          "j": 3,
+          "c_j": 0,
+          "fwd_first_failing": 16,
+          "bwd_first_failing": 16
+        }
+      ],
+      "binding_fwd": 2,
+      "binding_bwd": 2
+    },
+    {
+      "p": 3,
+      "s": 1,
+      "m": 0,
+      "k": 30,
+      "profile": "monic quartic",
+      "terms": [
+        {
+          "j": 2,
+          "c_j": -2,
+          "fwd_first_failing": 10,
+          "bwd_first_failing": 10
+        },
+        {
+          "j": 3,
+          "c_j": -1,
+          "fwd_first_failing": 15,
+          "bwd_first_failing": 15
+        },
+        {
+          "j": 4,
+          "c_j": 0,
+          "fwd_first_failing": 19,
+          "bwd_first_failing": 19
+        }
+      ],
+      "binding_fwd": 2,
+      "binding_bwd": 2
+    },
+    {
+      "p": 3,
+      "s": 1,
+      "m": 0,
+      "k": 30,
+      "profile": "flat cubic",
+      "terms": [
+        {
+          "j": 2,
+          "c_j": 0,
+          "fwd_first_failing": 11,
+          "bwd_first_failing": 11
+        },
+        {
+          "j": 3,
+          "c_j": 0,
+          "fwd_first_failing": 16,
+          "bwd_first_failing": 16
+        }
+      ],
+      "binding_fwd": 2,
+      "binding_bwd": 2
+    },
+    {
+      "p": 3,
+      "s": 1,
+      "m": 0,
+      "k": 30,
+      "profile": "divisible P'' cubic",
+      "terms": [
+        {
+          "j": 2,
+          "c_j": 10,
+          "fwd_first_failing": 14,
+          "bwd_first_failing": 14
+        },
+        {
+          "j": 3,
+          "c_j": 0,
+          "fwd_first_failing": 16,
+          "bwd_first_failing": 16
+        }
+      ],
+      "binding_fwd": 2,
+      "binding_bwd": 2
+    },
+    {
+      "p": 3,
+      "s": 1,
+      "m": 0,
+      "k": 60,
+      "profile": "monic cubic",
+      "terms": [
+        {
+          "j": 2,
+          "c_j": -1,
+          "fwd_first_failing": 20,
+          "bwd_first_failing": 20
+        },
+        {
+          "j": 3,
+          "c_j": 0,
+          "fwd_first_failing": null,
+          "bwd_first_failing": null
+        }
+      ],
+      "binding_fwd": 2,
+      "binding_bwd": 2
+    },
+    {
+      "p": 3,
+      "s": 1,
+      "m": 0,
+      "k": 60,
+      "profile": "monic quartic",
+      "terms": [
+        {
+          "j": 2,
+          "c_j": -2,
+          "fwd_first_failing": 20,
+          "bwd_first_failing": 20
+        },
+        {
+          "j": 3,
+          "c_j": -1,
+          "fwd_first_failing": null,
+          "bwd_first_failing": null
+        },
+        {
+          "j": 4,
+          "c_j": 0,
+          "fwd_first_failing": null,
+          "bwd_first_failing": null
+        }
+      ],
+      "binding_fwd": 2,
+      "binding_bwd": 2
+    },
+    {
+      "p": 3,
+      "s": 1,
+      "m": 0,
+      "k": 60,
+      "profile": "flat cubic",
+      "terms": [
+        {
+          "j": 2,
+          "c_j": 0,
+          "fwd_first_failing": 21,
+          "bwd_first_failing": 21
+        },
+        {
+          "j": 3,
+          "c_j": 0,
+          "fwd_first_failing": null,
+          "bwd_first_failing": null
+        }
+      ],
+      "binding_fwd": 2,
+      "binding_bwd": 2
+    },
+    {
+      "p": 3,
+      "s": 1,
+      "m": 0,
+      "k": 60,
+      "profile": "divisible P'' cubic",
+      "terms": [
+        {
+          "j": 2,
+          "c_j": 10,
+          "fwd_first_failing": 24,
+          "bwd_first_failing": 24
+        },
+        {
+          "j": 3,
+          "c_j": 0,
+          "fwd_first_failing": null,
+          "bwd_first_failing": null
+        }
+      ],
+      "binding_fwd": 2,
+      "binding_bwd": 2
+    },
+    {
+      "p": 3,
+      "s": 1,
+      "m": 1,
+      "k": 12,
+      "profile": "monic cubic",
+      "terms": [
+        {
+          "j": 2,
+          "c_j": -1,
+          "fwd_first_failing": 3,
+          "bwd_first_failing": 3
+        },
+        {
+          "j": 3,
+          "c_j": 0,
+          "fwd_first_failing": 5,
+          "bwd_first_failing": 4
+        }
+      ],
+      "binding_fwd": 2,
+      "binding_bwd": 2
+    },
+    {
+      "p": 3,
+      "s": 1,
+      "m": 1,
+      "k": 12,
+      "profile": "monic quartic",
+      "terms": [
+        {
+          "j": 2,
+          "c_j": -2,
+          "fwd_first_failing": 3,
+          "bwd_first_failing": 3
+        },
+        {
+          "j": 3,
+          "c_j": -1,
+          "fwd_first_failing": 5,
+          "bwd_first_failing": 4
+        },
+        {
+          "j": 4,
+          "c_j": 0,
+          "fwd_first_failing": 6,
+          "bwd_first_failing": 5
+        }
+      ],
+      "binding_fwd": 2,
+      "binding_bwd": 2
+    },
+    {
+      "p": 3,
+      "s": 1,
+      "m": 1,
+      "k": 12,
+      "profile": "flat cubic",
+      "terms": [
+        {
+          "j": 2,
+          "c_j": 0,
+          "fwd_first_failing": 3,
+          "bwd_first_failing": 3
+        },
+        {
+          "j": 3,
+          "c_j": 0,
+          "fwd_first_failing": 5,
+          "bwd_first_failing": 4
+        }
+      ],
+      "binding_fwd": 2,
+      "binding_bwd": 2
+    },
+    {
+      "p": 3,
+      "s": 1,
+      "m": 1,
+      "k": 12,
+      "profile": "divisible P'' cubic",
+      "terms": [
+        {
+          "j": 2,
+          "c_j": 10,
+          "fwd_first_failing": 6,
+          "bwd_first_failing": 5
+        },
+        {
+          "j": 3,
+          "c_j": 0,
+          "fwd_first_failing": 5,
+          "bwd_first_failing": 4
+        }
+      ],
+      "binding_fwd": 3,
+      "binding_bwd": 3
+    },
+    {
+      "p": 3,
+      "s": 1,
+      "m": 1,
+      "k": 30,
+      "profile": "monic cubic",
+      "terms": [
+        {
+          "j": 2,
+          "c_j": -1,
+          "fwd_first_failing": 8,
+          "bwd_first_failing": 6
+        },
+        {
+          "j": 3,
+          "c_j": 0,
+          "fwd_first_failing": 12,
+          "bwd_first_failing": 9
+        }
+      ],
+      "binding_fwd": 2,
+      "binding_bwd": 2
+    },
+    {
+      "p": 3,
+      "s": 1,
+      "m": 1,
+      "k": 30,
+      "profile": "monic quartic",
+      "terms": [
+        {
+          "j": 2,
+          "c_j": -2,
+          "fwd_first_failing": 7,
+          "bwd_first_failing": 6
+        },
+        {
+          "j": 3,
+          "c_j": -1,
+          "fwd_first_failing": 12,
+          "bwd_first_failing": 9
+        },
+        {
+          "j": 4,
+          "c_j": 0,
+          "fwd_first_failing": 15,
+          "bwd_first_failing": 11
+        }
+      ],
+      "binding_fwd": 2,
+      "binding_bwd": 2
+    },
+    {
+      "p": 3,
+      "s": 1,
+      "m": 1,
+      "k": 30,
+      "profile": "flat cubic",
+      "terms": [
+        {
+          "j": 2,
+          "c_j": 0,
+          "fwd_first_failing": 8,
+          "bwd_first_failing": 7
+        },
+        {
+          "j": 3,
+          "c_j": 0,
+          "fwd_first_failing": 12,
+          "bwd_first_failing": 9
+        }
+      ],
+      "binding_fwd": 2,
+      "binding_bwd": 2
+    },
+    {
+      "p": 3,
+      "s": 1,
+      "m": 1,
+      "k": 30,
+      "profile": "divisible P'' cubic",
+      "terms": [
+        {
+          "j": 2,
+          "c_j": 10,
+          "fwd_first_failing": 10,
+          "bwd_first_failing": 9
+        },
+        {
+          "j": 3,
+          "c_j": 0,
+          "fwd_first_failing": 12,
+          "bwd_first_failing": 9
+        }
+      ],
+      "binding_fwd": 2,
+      "binding_bwd": 2
+    },
+    {
+      "p": 3,
+      "s": 1,
+      "m": 1,
+      "k": 60,
+      "profile": "monic cubic",
+      "terms": [
+        {
+          "j": 2,
+          "c_j": -1,
+          "fwd_first_failing": 15,
+          "bwd_first_failing": 12
+        },
+        {
+          "j": 3,
+          "c_j": 0,
+          "fwd_first_failing": 24,
+          "bwd_first_failing": 18
+        }
+      ],
+      "binding_fwd": 2,
+      "binding_bwd": 2
+    },
+    {
+      "p": 3,
+      "s": 1,
+      "m": 1,
+      "k": 60,
+      "profile": "monic quartic",
+      "terms": [
+        {
+          "j": 2,
+          "c_j": -2,
+          "fwd_first_failing": 15,
+          "bwd_first_failing": 12
+        },
+        {
+          "j": 3,
+          "c_j": -1,
+          "fwd_first_failing": 24,
+          "bwd_first_failing": 18
+        },
+        {
+          "j": 4,
+          "c_j": 0,
+          "fwd_first_failing": null,
+          "bwd_first_failing": 21
+        }
+      ],
+      "binding_fwd": 2,
+      "binding_bwd": 2
+    },
+    {
+      "p": 3,
+      "s": 1,
+      "m": 1,
+      "k": 60,
+      "profile": "flat cubic",
+      "terms": [
+        {
+          "j": 2,
+          "c_j": 0,
+          "fwd_first_failing": 15,
+          "bwd_first_failing": 13
+        },
+        {
+          "j": 3,
+          "c_j": 0,
+          "fwd_first_failing": 24,
+          "bwd_first_failing": 18
+        }
+      ],
+      "binding_fwd": 2,
+      "binding_bwd": 2
+    },
+    {
+      "p": 3,
+      "s": 1,
+      "m": 1,
+      "k": 60,
+      "profile": "divisible P'' cubic",
+      "terms": [
+        {
+          "j": 2,
+          "c_j": 10,
+          "fwd_first_failing": 18,
+          "bwd_first_failing": 15
+        },
+        {
+          "j": 3,
+          "c_j": 0,
+          "fwd_first_failing": 24,
+          "bwd_first_failing": 18
+        }
+      ],
+      "binding_fwd": 2,
+      "binding_bwd": 2
+    },
+    {
+      "p": 3,
+      "s": 1,
+      "m": 2,
+      "k": 12,
+      "profile": "monic cubic",
+      "terms": [
+        {
+          "j": 2,
+          "c_j": -1,
+          "fwd_first_failing": 2,
+          "bwd_first_failing": 2
+        },
+        {
+          "j": 3,
+          "c_j": 0,
+          "fwd_first_failing": 4,
+          "bwd_first_failing": 3
+        }
+      ],
+      "binding_fwd": 2,
+      "binding_bwd": 2
+    },
+    {
+      "p": 3,
+      "s": 1,
+      "m": 2,
+      "k": 12,
+      "profile": "monic quartic",
+      "terms": [
+        {
+          "j": 2,
+          "c_j": -2,
+          "fwd_first_failing": 2,
+          "bwd_first_failing": 2
+        },
+        {
+          "j": 3,
+          "c_j": -1,
+          "fwd_first_failing": 4,
+          "bwd_first_failing": 3
+        },
+        {
+          "j": 4,
+          "c_j": 0,
+          "fwd_first_failing": 5,
+          "bwd_first_failing": 3
+        }
+      ],
+      "binding_fwd": 2,
+      "binding_bwd": 2
+    },
+    {
+      "p": 3,
+      "s": 1,
+      "m": 2,
+      "k": 12,
+      "profile": "flat cubic",
+      "terms": [
+        {
+          "j": 2,
+          "c_j": 0,
+          "fwd_first_failing": 3,
+          "bwd_first_failing": 2
+        },
+        {
+          "j": 3,
+          "c_j": 0,
+          "fwd_first_failing": 4,
+          "bwd_first_failing": 3
+        }
+      ],
+      "binding_fwd": 2,
+      "binding_bwd": 2
+    },
+    {
+      "p": 3,
+      "s": 1,
+      "m": 2,
+      "k": 12,
+      "profile": "divisible P'' cubic",
+      "terms": [
+        {
+          "j": 2,
+          "c_j": 10,
+          "fwd_first_failing": 5,
+          "bwd_first_failing": 4
+        },
+        {
+          "j": 3,
+          "c_j": 0,
+          "fwd_first_failing": 4,
+          "bwd_first_failing": 3
+        }
+      ],
+      "binding_fwd": 3,
+      "binding_bwd": 3
+    },
+    {
+      "p": 3,
+      "s": 1,
+      "m": 2,
+      "k": 30,
+      "profile": "monic cubic",
+      "terms": [
+        {
+          "j": 2,
+          "c_j": -1,
+          "fwd_first_failing": 6,
+          "bwd_first_failing": 5
+        },
+        {
+          "j": 3,
+          "c_j": 0,
+          "fwd_first_failing": 10,
+          "bwd_first_failing": 7
+        }
+      ],
+      "binding_fwd": 2,
+      "binding_bwd": 2
+    },
+    {
+      "p": 3,
+      "s": 1,
+      "m": 2,
+      "k": 30,
+      "profile": "monic quartic",
+      "terms": [
+        {
+          "j": 2,
+          "c_j": -2,
+          "fwd_first_failing": 6,
+          "bwd_first_failing": 5
+        },
+        {
+          "j": 3,
+          "c_j": -1,
+          "fwd_first_failing": 10,
+          "bwd_first_failing": 6
+        },
+        {
+          "j": 4,
+          "c_j": 0,
+          "fwd_first_failing": 13,
+          "bwd_first_failing": 7
+        }
+      ],
+      "binding_fwd": 2,
+      "binding_bwd": 2
+    },
+    {
+      "p": 3,
+      "s": 1,
+      "m": 2,
+      "k": 30,
+      "profile": "flat cubic",
+      "terms": [
+        {
+          "j": 2,
+          "c_j": 0,
+          "fwd_first_failing": 6,
+          "bwd_first_failing": 5
+        },
+        {
+          "j": 3,
+          "c_j": 0,
+          "fwd_first_failing": 10,
+          "bwd_first_failing": 7
+        }
+      ],
+      "binding_fwd": 2,
+      "binding_bwd": 2
+    },
+    {
+      "p": 3,
+      "s": 1,
+      "m": 2,
+      "k": 30,
+      "profile": "divisible P'' cubic",
+      "terms": [
+        {
+          "j": 2,
+          "c_j": 10,
+          "fwd_first_failing": 8,
+          "bwd_first_failing": 6
+        },
+        {
+          "j": 3,
+          "c_j": 0,
+          "fwd_first_failing": 10,
+          "bwd_first_failing": 7
+        }
+      ],
+      "binding_fwd": 2,
+      "binding_bwd": 2
+    },
+    {
+      "p": 3,
+      "s": 1,
+      "m": 2,
+      "k": 60,
+      "profile": "monic cubic",
+      "terms": [
+        {
+          "j": 2,
+          "c_j": -1,
+          "fwd_first_failing": 12,
+          "bwd_first_failing": 9
+        },
+        {
+          "j": 3,
+          "c_j": 0,
+          "fwd_first_failing": 20,
+          "bwd_first_failing": 13
+        }
+      ],
+      "binding_fwd": 2,
+      "binding_bwd": 2
+    },
+    {
+      "p": 3,
+      "s": 1,
+      "m": 2,
+      "k": 60,
+      "profile": "monic quartic",
+      "terms": [
+        {
+          "j": 2,
+          "c_j": -2,
+          "fwd_first_failing": 12,
+          "bwd_first_failing": 9
+        },
+        {
+          "j": 3,
+          "c_j": -1,
+          "fwd_first_failing": 20,
+          "bwd_first_failing": 12
+        },
+        {
+          "j": 4,
+          "c_j": 0,
+          "fwd_first_failing": 26,
+          "bwd_first_failing": 14
+        }
+      ],
+      "binding_fwd": 2,
+      "binding_bwd": 2
+    },
+    {
+      "p": 3,
+      "s": 1,
+      "m": 2,
+      "k": 60,
+      "profile": "flat cubic",
+      "terms": [
+        {
+          "j": 2,
+          "c_j": 0,
+          "fwd_first_failing": 12,
+          "bwd_first_failing": 9
+        },
+        {
+          "j": 3,
+          "c_j": 0,
+          "fwd_first_failing": 20,
+          "bwd_first_failing": 13
+        }
+      ],
+      "binding_fwd": 2,
+      "binding_bwd": 2
+    },
+    {
+      "p": 3,
+      "s": 1,
+      "m": 2,
+      "k": 60,
+      "profile": "divisible P'' cubic",
+      "terms": [
+        {
+          "j": 2,
+          "c_j": 10,
+          "fwd_first_failing": 14,
+          "bwd_first_failing": 11
+        },
+        {
+          "j": 3,
+          "c_j": 0,
+          "fwd_first_failing": 20,
+          "bwd_first_failing": 13
+        }
+      ],
+      "binding_fwd": 2,
+      "binding_bwd": 2
+    },
+    {
+      "p": 3,
+      "s": 2,
+      "m": 0,
+      "k": 12,
+      "profile": "monic cubic",
+      "terms": [
+        {
+          "j": 2,
+          "c_j": -2,
+          "fwd_first_failing": 2,
+          "bwd_first_failing": 2
+        },
+        {
+          "j": 3,
+          "c_j": 0,
+          "fwd_first_failing": 4,
+          "bwd_first_failing": 4
+        }
+      ],
+      "binding_fwd": 2,
+      "binding_bwd": 2
+    },
+    {
+      "p": 3,
+      "s": 2,
+      "m": 0,
+      "k": 12,
+      "profile": "monic quartic",
+      "terms": [
+        {
+          "j": 2,
+          "c_j": -4,
+          "fwd_first_failing": 2,
+          "bwd_first_failing": 2
+        },
+        {
+          "j": 3,
+          "c_j": -2,
+          "fwd_first_failing": 3,
+          "bwd_first_failing": 3
+        },
+        {
+          "j": 4,
+          "c_j": 0,
+          "fwd_first_failing": 4,
+          "bwd_first_failing": 4
+        }
+      ],
+      "binding_fwd": 2,
+      "binding_bwd": 2
+    },
+    {
+      "p": 3,
+      "s": 2,
+      "m": 0,
+      "k": 12,
+      "profile": "flat cubic",
+      "terms": [
+        {
+          "j": 2,
+          "c_j": 0,
+          "fwd_first_failing": 3,
+          "bwd_first_failing": 3
+        },
+        {
+          "j": 3,
+          "c_j": 0,
+          "fwd_first_failing": 4,
+          "bwd_first_failing": 4
+        }
+      ],
+      "binding_fwd": 2,
+      "binding_bwd": 2
+    },
+    {
+      "p": 3,
+      "s": 2,
+      "m": 0,
+      "k": 12,
+      "profile": "divisible P'' cubic",
+      "terms": [
+        {
+          "j": 2,
+          "c_j": 16,
+          "fwd_first_failing": 5,
+          "bwd_first_failing": 5
+        },
+        {
+          "j": 3,
+          "c_j": 0,
+          "fwd_first_failing": 4,
+          "bwd_first_failing": 4
+        }
+      ],
+      "binding_fwd": 3,
+      "binding_bwd": 3
+    },
+    {
+      "p": 3,
+      "s": 2,
+      "m": 0,
+      "k": 30,
+      "profile": "monic cubic",
+      "terms": [
+        {
+          "j": 2,
+          "c_j": -2,
+          "fwd_first_failing": 5,
+          "bwd_first_failing": 5
+        },
+        {
+          "j": 3,
+          "c_j": 0,
+          "fwd_first_failing": 8,
+          "bwd_first_failing": 8
+        }
+      ],
+      "binding_fwd": 2,
+      "binding_bwd": 2
+    },
+    {
+      "p": 3,
+      "s": 2,
+      "m": 0,
+      "k": 30,
+      "profile": "monic quartic",
+      "terms": [
+        {
+          "j": 2,
+          "c_j": -4,
+          "fwd_first_failing": 5,
+          "bwd_first_failing": 5
+        },
+        {
+          "j": 3,
+          "c_j": -2,
+          "fwd_first_failing": 8,
+          "bwd_first_failing": 8
+        },
+        {
+          "j": 4,
+          "c_j": 0,
+          "fwd_first_failing": 10,
+          "bwd_first_failing": 10
+        }
+      ],
+      "binding_fwd": 2,
+      "binding_bwd": 2
+    },
+    {
+      "p": 3,
+      "s": 2,
+      "m": 0,
+      "k": 30,
+      "profile": "flat cubic",
+      "terms": [
+        {
+          "j": 2,
+          "c_j": 0,
+          "fwd_first_failing": 6,
+          "bwd_first_failing": 6
+        },
+        {
+          "j": 3,
+          "c_j": 0,
+          "fwd_first_failing": 8,
+          "bwd_first_failing": 8
+        }
+      ],
+      "binding_fwd": 2,
+      "binding_bwd": 2
+    },
+    {
+      "p": 3,
+      "s": 2,
+      "m": 0,
+      "k": 30,
+      "profile": "divisible P'' cubic",
+      "terms": [
+        {
+          "j": 2,
+          "c_j": 16,
+          "fwd_first_failing": 8,
+          "bwd_first_failing": 8
+        },
+        {
+          "j": 3,
+          "c_j": 0,
+          "fwd_first_failing": 8,
+          "bwd_first_failing": 8
+        }
+      ],
+      "binding_fwd": 2,
+      "binding_bwd": 2
+    },
+    {
+      "p": 3,
+      "s": 2,
+      "m": 0,
+      "k": 60,
+      "profile": "monic cubic",
+      "terms": [
+        {
+          "j": 2,
+          "c_j": -2,
+          "fwd_first_failing": 10,
+          "bwd_first_failing": 10
+        },
+        {
+          "j": 3,
+          "c_j": 0,
+          "fwd_first_failing": 16,
+          "bwd_first_failing": 16
+        }
+      ],
+      "binding_fwd": 2,
+      "binding_bwd": 2
+    },
+    {
+      "p": 3,
+      "s": 2,
+      "m": 0,
+      "k": 60,
+      "profile": "monic quartic",
+      "terms": [
+        {
+          "j": 2,
+          "c_j": -4,
+          "fwd_first_failing": 10,
+          "bwd_first_failing": 10
+        },
+        {
+          "j": 3,
+          "c_j": -2,
+          "fwd_first_failing": 15,
+          "bwd_first_failing": 15
+        },
+        {
+          "j": 4,
+          "c_j": 0,
+          "fwd_first_failing": 19,
+          "bwd_first_failing": 19
+        }
+      ],
+      "binding_fwd": 2,
+      "binding_bwd": 2
+    },
+    {
+      "p": 3,
+      "s": 2,
+      "m": 0,
+      "k": 60,
+      "profile": "flat cubic",
+      "terms": [
+        {
+          "j": 2,
+          "c_j": 0,
+          "fwd_first_failing": 11,
+          "bwd_first_failing": 11
+        },
+        {
+          "j": 3,
+          "c_j": 0,
+          "fwd_first_failing": 16,
+          "bwd_first_failing": 16
+        }
+      ],
+      "binding_fwd": 2,
+      "binding_bwd": 2
+    },
+    {
+      "p": 3,
+      "s": 2,
+      "m": 0,
+      "k": 60,
+      "profile": "divisible P'' cubic",
+      "terms": [
+        {
+          "j": 2,
+          "c_j": 16,
+          "fwd_first_failing": 13,
+          "bwd_first_failing": 13
+        },
+        {
+          "j": 3,
+          "c_j": 0,
+          "fwd_first_failing": 16,
+          "bwd_first_failing": 16
+        }
+      ],
+      "binding_fwd": 2,
+      "binding_bwd": 2
+    },
+    {
+      "p": 5,
+      "s": 2,
+      "m": 1,
+      "k": 12,
+      "profile": "monic cubic",
+      "terms": [
+        {
+          "j": 2,
+          "c_j": -2,
+          "fwd_first_failing": 2,
+          "bwd_first_failing": 2
+        },
+        {
+          "j": 3,
+          "c_j": 0,
+          "fwd_first_failing": 3,
+          "bwd_first_failing": 3
+        }
+      ],
+      "binding_fwd": 2,
+      "binding_bwd": 2
+    },
+    {
+      "p": 5,
+      "s": 2,
+      "m": 1,
+      "k": 12,
+      "profile": "monic quartic",
+      "terms": [
+        {
+          "j": 2,
+          "c_j": -4,
+          "fwd_first_failing": 2,
+          "bwd_first_failing": 2
+        },
+        {
+          "j": 3,
+          "c_j": -2,
+          "fwd_first_failing": 3,
+          "bwd_first_failing": 3
+        },
+        {
+          "j": 4,
+          "c_j": 0,
+          "fwd_first_failing": 4,
+          "bwd_first_failing": 3
+        }
+      ],
+      "binding_fwd": 2,
+      "binding_bwd": 2
+    },
+    {
+      "p": 5,
+      "s": 2,
+      "m": 1,
+      "k": 12,
+      "profile": "flat cubic",
+      "terms": [
+        {
+          "j": 2,
+          "c_j": 0,
+          "fwd_first_failing": 2,
+          "bwd_first_failing": 2
+        },
+        {
+          "j": 3,
+          "c_j": 0,
+          "fwd_first_failing": 3,
+          "bwd_first_failing": 3
+        }
+      ],
+      "binding_fwd": 2,
+      "binding_bwd": 2
+    },
+    {
+      "p": 5,
+      "s": 2,
+      "m": 1,
+      "k": 12,
+      "profile": "divisible P'' cubic",
+      "terms": [
+        {
+          "j": 2,
+          "c_j": 16,
+          "fwd_first_failing": 4,
+          "bwd_first_failing": 4
+        },
+        {
+          "j": 3,
+          "c_j": 0,
+          "fwd_first_failing": 3,
+          "bwd_first_failing": 3
+        }
+      ],
+      "binding_fwd": 3,
+      "binding_bwd": 3
+    },
+    {
+      "p": 5,
+      "s": 2,
+      "m": 1,
+      "k": 30,
+      "profile": "monic cubic",
+      "terms": [
+        {
+          "j": 2,
+          "c_j": -2,
+          "fwd_first_failing": 4,
+          "bwd_first_failing": 4
+        },
+        {
+          "j": 3,
+          "c_j": 0,
+          "fwd_first_failing": 7,
+          "bwd_first_failing": 6
+        }
+      ],
+      "binding_fwd": 2,
+      "binding_bwd": 2
+    },
+    {
+      "p": 5,
+      "s": 2,
+      "m": 1,
+      "k": 30,
+      "profile": "monic quartic",
+      "terms": [
+        {
+          "j": 2,
+          "c_j": -4,
+          "fwd_first_failing": 4,
+          "bwd_first_failing": 4
+        },
+        {
+          "j": 3,
+          "c_j": -2,
+          "fwd_first_failing": 7,
+          "bwd_first_failing": 6
+        },
+        {
+          "j": 4,
+          "c_j": 0,
+          "fwd_first_failing": 9,
+          "bwd_first_failing": 7
+        }
+      ],
+      "binding_fwd": 2,
+      "binding_bwd": 2
+    },
+    {
+      "p": 5,
+      "s": 2,
+      "m": 1,
+      "k": 30,
+      "profile": "flat cubic",
+      "terms": [
+        {
+          "j": 2,
+          "c_j": 0,
+          "fwd_first_failing": 5,
+          "bwd_first_failing": 4
+        },
+        {
+          "j": 3,
+          "c_j": 0,
+          "fwd_first_failing": 7,
+          "bwd_first_failing": 6
+        }
+      ],
+      "binding_fwd": 2,
+      "binding_bwd": 2
+    },
+    {
+      "p": 5,
+      "s": 2,
+      "m": 1,
+      "k": 30,
+      "profile": "divisible P'' cubic",
+      "terms": [
+        {
+          "j": 2,
+          "c_j": 16,
+          "fwd_first_failing": 7,
+          "bwd_first_failing": 6
+        },
+        {
+          "j": 3,
+          "c_j": 0,
+          "fwd_first_failing": 7,
+          "bwd_first_failing": 6
+        }
+      ],
+      "binding_fwd": 2,
+      "binding_bwd": 2
+    },
+    {
+      "p": 5,
+      "s": 2,
+      "m": 1,
+      "k": 60,
+      "profile": "monic cubic",
+      "terms": [
+        {
+          "j": 2,
+          "c_j": -2,
+          "fwd_first_failing": 9,
+          "bwd_first_failing": 8
+        },
+        {
+          "j": 3,
+          "c_j": 0,
+          "fwd_first_failing": 14,
+          "bwd_first_failing": 11
+        }
+      ],
+      "binding_fwd": 2,
+      "binding_bwd": 2
+    },
+    {
+      "p": 5,
+      "s": 2,
+      "m": 1,
+      "k": 60,
+      "profile": "monic quartic",
+      "terms": [
+        {
+          "j": 2,
+          "c_j": -4,
+          "fwd_first_failing": 8,
+          "bwd_first_failing": 8
+        },
+        {
+          "j": 3,
+          "c_j": -2,
+          "fwd_first_failing": 14,
+          "bwd_first_failing": 11
+        },
+        {
+          "j": 4,
+          "c_j": 0,
+          "fwd_first_failing": 17,
+          "bwd_first_failing": 13
+        }
+      ],
+      "binding_fwd": 2,
+      "binding_bwd": 2
+    },
+    {
+      "p": 5,
+      "s": 2,
+      "m": 1,
+      "k": 60,
+      "profile": "flat cubic",
+      "terms": [
+        {
+          "j": 2,
+          "c_j": 0,
+          "fwd_first_failing": 9,
+          "bwd_first_failing": 8
+        },
+        {
+          "j": 3,
+          "c_j": 0,
+          "fwd_first_failing": 14,
+          "bwd_first_failing": 11
+        }
+      ],
+      "binding_fwd": 2,
+      "binding_bwd": 2
+    },
+    {
+      "p": 5,
+      "s": 2,
+      "m": 1,
+      "k": 60,
+      "profile": "divisible P'' cubic",
+      "terms": [
+        {
+          "j": 2,
+          "c_j": 16,
+          "fwd_first_failing": 11,
+          "bwd_first_failing": 10
+        },
+        {
+          "j": 3,
+          "c_j": 0,
+          "fwd_first_failing": 14,
+          "bwd_first_failing": 11
+        }
+      ],
+      "binding_fwd": 2,
+      "binding_bwd": 2
+    },
+    {
+      "p": 7,
+      "s": 3,
+      "m": 2,
+      "k": 12,
+      "profile": "monic cubic",
+      "terms": [
+        {
+          "j": 2,
+          "c_j": -3,
+          "fwd_first_failing": 1,
+          "bwd_first_failing": 1
+        },
+        {
+          "j": 3,
+          "c_j": 0,
+          "fwd_first_failing": 2,
+          "bwd_first_failing": 2
+        }
+      ],
+      "binding_fwd": 2,
+      "binding_bwd": 2
+    },
+    {
+      "p": 7,
+      "s": 3,
+      "m": 2,
+      "k": 12,
+      "profile": "monic quartic",
+      "terms": [
+        {
+          "j": 2,
+          "c_j": -6,
+          "fwd_first_failing": 1,
+          "bwd_first_failing": 1
+        },
+        {
+          "j": 3,
+          "c_j": -3,
+          "fwd_first_failing": 2,
+          "bwd_first_failing": 2
+        },
+        {
+          "j": 4,
+          "c_j": 0,
+          "fwd_first_failing": 3,
+          "bwd_first_failing": 2
+        }
+      ],
+      "binding_fwd": 2,
+      "binding_bwd": 2
+    },
+    {
+      "p": 7,
+      "s": 3,
+      "m": 2,
+      "k": 12,
+      "profile": "flat cubic",
+      "terms": [
+        {
+          "j": 2,
+          "c_j": 0,
+          "fwd_first_failing": 1,
+          "bwd_first_failing": 1
+        },
+        {
+          "j": 3,
+          "c_j": 0,
+          "fwd_first_failing": 2,
+          "bwd_first_failing": 2
+        }
+      ],
+      "binding_fwd": 2,
+      "binding_bwd": 2
+    },
+    {
+      "p": 7,
+      "s": 3,
+      "m": 2,
+      "k": 12,
+      "profile": "divisible P'' cubic",
+      "terms": [
+        {
+          "j": 2,
+          "c_j": 22,
+          "fwd_first_failing": 3,
+          "bwd_first_failing": 3
+        },
+        {
+          "j": 3,
+          "c_j": 0,
+          "fwd_first_failing": 2,
+          "bwd_first_failing": 2
+        }
+      ],
+      "binding_fwd": 3,
+      "binding_bwd": 3
+    },
+    {
+      "p": 7,
+      "s": 3,
+      "m": 2,
+      "k": 30,
+      "profile": "monic cubic",
+      "terms": [
+        {
+          "j": 2,
+          "c_j": -3,
+          "fwd_first_failing": 3,
+          "bwd_first_failing": 3
+        },
+        {
+          "j": 3,
+          "c_j": 0,
+          "fwd_first_failing": 5,
+          "bwd_first_failing": 4
+        }
+      ],
+      "binding_fwd": 2,
+      "binding_bwd": 2
+    },
+    {
+      "p": 7,
+      "s": 3,
+      "m": 2,
+      "k": 30,
+      "profile": "monic quartic",
+      "terms": [
+        {
+          "j": 2,
+          "c_j": -6,
+          "fwd_first_failing": 3,
+          "bwd_first_failing": 2
+        },
+        {
+          "j": 3,
+          "c_j": -3,
+          "fwd_first_failing": 4,
+          "bwd_first_failing": 4
+        },
+        {
+          "j": 4,
+          "c_j": 0,
+          "fwd_first_failing": 6,
+          "bwd_first_failing": 4
+        }
+      ],
+      "binding_fwd": 2,
+      "binding_bwd": 2
+    },
+    {
+      "p": 7,
+      "s": 3,
+      "m": 2,
+      "k": 30,
+      "profile": "flat cubic",
+      "terms": [
+        {
+          "j": 2,
+          "c_j": 0,
+          "fwd_first_failing": 3,
+          "bwd_first_failing": 3
+        },
+        {
+          "j": 3,
+          "c_j": 0,
+          "fwd_first_failing": 5,
+          "bwd_first_failing": 4
+        }
+      ],
+      "binding_fwd": 2,
+      "binding_bwd": 2
+    },
+    {
+      "p": 7,
+      "s": 3,
+      "m": 2,
+      "k": 30,
+      "profile": "divisible P'' cubic",
+      "terms": [
+        {
+          "j": 2,
+          "c_j": 22,
+          "fwd_first_failing": 5,
+          "bwd_first_failing": 5
+        },
+        {
+          "j": 3,
+          "c_j": 0,
+          "fwd_first_failing": 5,
+          "bwd_first_failing": 4
+        }
+      ],
+      "binding_fwd": 2,
+      "binding_bwd": 3
+    },
+    {
+      "p": 7,
+      "s": 3,
+      "m": 2,
+      "k": 60,
+      "profile": "monic cubic",
+      "terms": [
+        {
+          "j": 2,
+          "c_j": -3,
+          "fwd_first_failing": 6,
+          "bwd_first_failing": 5
+        },
+        {
+          "j": 3,
+          "c_j": 0,
+          "fwd_first_failing": 9,
+          "bwd_first_failing": 7
+        }
+      ],
+      "binding_fwd": 2,
+      "binding_bwd": 2
+    },
+    {
+      "p": 7,
+      "s": 3,
+      "m": 2,
+      "k": 60,
+      "profile": "monic quartic",
+      "terms": [
+        {
+          "j": 2,
+          "c_j": -6,
+          "fwd_first_failing": 5,
+          "bwd_first_failing": 5
+        },
+        {
+          "j": 3,
+          "c_j": -3,
+          "fwd_first_failing": 9,
+          "bwd_first_failing": 7
+        },
+        {
+          "j": 4,
+          "c_j": 0,
+          "fwd_first_failing": 11,
+          "bwd_first_failing": 8
+        }
+      ],
+      "binding_fwd": 2,
+      "binding_bwd": 2
+    },
+    {
+      "p": 7,
+      "s": 3,
+      "m": 2,
+      "k": 60,
+      "profile": "flat cubic",
+      "terms": [
+        {
+          "j": 2,
+          "c_j": 0,
+          "fwd_first_failing": 6,
+          "bwd_first_failing": 5
+        },
+        {
+          "j": 3,
+          "c_j": 0,
+          "fwd_first_failing": 9,
+          "bwd_first_failing": 7
+        }
+      ],
+      "binding_fwd": 2,
+      "binding_bwd": 2
+    },
+    {
+      "p": 7,
+      "s": 3,
+      "m": 2,
+      "k": 60,
+      "profile": "divisible P'' cubic",
+      "terms": [
+        {
+          "j": 2,
+          "c_j": 22,
+          "fwd_first_failing": 8,
+          "bwd_first_failing": 7
+        },
+        {
+          "j": 3,
+          "c_j": 0,
+          "fwd_first_failing": 9,
+          "bwd_first_failing": 7
+        }
+      ],
+      "binding_fwd": 2,
+      "binding_bwd": 2
+    }
+  ],
+  "binding_counts": {
+    "divisible P'' cubic (j=2)": 23,
+    "divisible P'' cubic (j=3)": 13,
+    "flat cubic (j=2)": 36,
+    "monic cubic (j=2)": 36,
+    "monic quartic (j=2)": 36
+  },
+  "verdict": "The budget does not see the degree: in every regime and every profile except the artificially divisible-P'' one, the j = 2 term fails first in both passes, so the exchange rates stay 3s+m forward and 3s+2m backward.  Both horizon formulas -- the Prop 4.4 computation with the generator exponent j*w + c_j -- were confirmed as exact predictions of the first failing step, term by term, by literal membership over six regimes (m up to 2, s up to 3).  The degree enters only through the bounded coefficient offsets c_j = v(P^(j)/j!): making P'' divisible by p^(6s+4) hands the binding role to j = 3 at small k, and the horizon slope argument ((j-1)/((j+1)s+m) increasing in j) returns it to j = 2 for large k -- both regimes visible in the same profile across KS.  PROVED at the lattice level (given Cor 3.2 + Lemma 4.3); what remains unproved is the map-level statement for actual degree-d orbits, which needs the degree-d horseshoe (G2's expensive half).",
+  "_meta": {
+    "experiment": "exp_degree_budget",
+    "written": "2026-07-28T03:18:48+00:00",
+    "python": "3.14.6",
+    "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.39"
+  }
+}
