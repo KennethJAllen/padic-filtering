@@ -1,0 +1,64 @@
+% Source: docs/NOTE.md §7 (Generalisation targets), including the
+% DVF-transfer remark with its caveats.  NOTE.md's item 1 (the linear-algebra
+% core) is now §6 of this paper and is dropped from the list; its items 2-4
+% are items 1-3 here.
+\section{Generalisation targets (conjectural)}\label{sec:targets}
+
+Nothing in \cref{sec:proofA} uses the specific map beyond four properties, at
+every point of the invariant set: \textbf{(G1)} the Jacobian's characteristic
+polynomial has Newton slopes $-s < 0$ and $s+m$, with no tangencies;
+\textbf{(G2)} a positive no-cancellation margin between the two slopes, here
+$m + 2s$; \textbf{(G3)} a terminating Taylor expansion, so the linearisation
+remainder is a finite sum absorbable under a membership condition;
+\textbf{(G4)} a polynomial inverse, so the backward pass is the same kind of
+object.
+
+The pure linear-algebra core that was the first target is now \cref{sec:core}
+(\cref{thm:C}), and it is proved rather than conjectural; \cref{cor:companion}
+covers the companion Jacobians of any degree.  The remaining targets:
+
+\begin{enumerate}
+\item \textbf{Compositions of generalised H\'enon maps.}  By
+  Friedland--Milnor \cite{FriedlandMilnor} every dynamically nontrivial
+  polynomial automorphism of the plane is conjugate to
+  $g_n \circ \cdots \circ g_1$ with $g_i(x, y) = (y,\, P_i(y) - \delta_i x)$,
+  $\deg P_i \ge 2$.  Each factor has companion Jacobian
+  $\begin{psmallmatrix} 0 & 1 \\ -\delta_i & P_i'(y) \end{psmallmatrix}$, so
+  \cref{cor:companion} applies verbatim whenever $v(P_i')$ is constant
+  $= -s < 0$ and $v(\delta_i) = m$ for \textbf{all} factors---the cones of
+  \cref{setup:axioms} are fixed, so a composition whose factors have
+  different $(s_i, m_i)$ is not covered, and the expected per-cycle rates
+  $\sum s_i$ and $\sum (s_i + m_i)$ are conjectural: they would need a
+  version of \cref{sec:core} in which the cone moves from step to step.  What
+  is genuinely missing is a horseshoe theorem in the style of \cite{ADP} for
+  such compositions; a cheaper intermediate is $f^n$ for a single $f$, where
+  the regime is inherited.
+\item \textbf{Degree-$d$ budget.}  Settled at the lattice level:
+  \cref{prop:degree} gives the per-term horizons exactly, $j = 2$ binds
+  asymptotically in $k$ (the horizon slope is increasing in $j$), and the
+  budget does not see the degree except through the bounded coefficient
+  offsets $c_j = v(P^{(j)}/j!)$.  What remains open is the map-level
+  statement for genuine degree-$d$ orbits, which waits on the horseshoe
+  theorem of item~1.
+\item \textbf{Portable extensions.}  The whole argument is
+  valuation-theoretic, and by inspection it transfers: every step of
+  \crefrange{sec:proofA}{sec:core} uses only that $v$ is a discrete valuation
+  on a complete field (completeness enters once, in \cref{lem:enclosure}'s
+  fixed point), Hermite and Smith normal form theory for lattices over the
+  valuation ring, and---in the H\'enon computations only---$v(2) = 0$.  So
+  \cref{thm:C} holds over any complete discretely valued field with value
+  group $\mathbb{Z}$, with no restriction on the residue characteristic, and
+  \cref{thm:A,thm:B} hold whenever the residue characteristic is $\ne 2$, in
+  particular over $\Fp((T))$ for odd $p$.  Two honest caveats: the
+  non-vacuity input (a horseshoe as in \cite{ADP}) is only known over $\Qp$,
+  so off $\Qp$ the $s$-admissibility hypothesis has no supplied instances;
+  and the accompanying package computes in $\Qp$ only, so this transfer is
+  \emph{proof inspection, not a verbatim rerun of the numerics}.  Dimension
+  $n > 2$ replaces (G1) by an $(n_u, n_s)$ Newton-polygon splitting and the
+  row induction by a block induction---heavy bookkeeping, no visible
+  conceptual obstacle.  Residue characteristic $2$ is open in \cite{ADP}
+  already ($|2y|$ degenerates) and is out of reach of this route.
+\end{enumerate}
+
+\Cref{op:graceful}---what happens below \cref{thm:B}'s budget---is the one
+gap in the \emph{proved} material rather than a generalisation target.

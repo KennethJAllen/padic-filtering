@@ -1,0 +1,82 @@
+% Two-sided p-adic precision tracking: paper draft.
+% Built from docs/NOTE.md (statements and proofs, in its order A, B', C)
+% and docs/OVERVIEW.md (introduction). Section comments map paper numbering
+% to NOTE.md numbering so the two can be cross-read.
+% Compile: latexmk -pdf main.tex   (pdflatex; Overleaf default engine works).
+\documentclass[11pt]{amsart}
+
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage[colorlinks=true, linkcolor=blue!60!black, citecolor=blue!60!black, urlcolor=blue!60!black]{hyperref}
+\usepackage[capitalise,noabbrev]{cleveref}
+\crefname{conjecture}{Conjecture}{Conjectures}
+\Crefname{conjecture}{Conjecture}{Conjectures}
+\crefname{openproblem}{Open Problem}{Open Problems}
+\Crefname{openproblem}{Open Problem}{Open Problems}
+\crefname{setup}{Setup}{Setups}
+\Crefname{setup}{Setup}{Setups}
+
+\input{macros}
+
+% Give TeX slack on tight prose lines rather than overfull them.
+\emergencystretch=1.5em
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{openproblem}[theorem]{Open Problem}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{setup}[theorem]{Setup}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\begin{document}
+
+\title{Two-sided precision tracking for $p$-adic H\'enon horseshoes}
+\author{Kenneth Allen}
+\email{kencubed@gmail.com}
+\date{\today}
+
+\begin{abstract}
+For a $p$-adic H\'enon map restricted to its horseshoe, forward
+lattice-precision tracking in the sense of Caruso--Roe--Vaccon loses $s$
+digits per step without bound.  Intersecting the forward pass with the
+backward pass loses nothing: all four elementary divisors of the smoothed
+precision lattice are given by an exact closed formula, a skewed tent lying
+everywhere at or above the starting precision $k$
+(Theorem~\ref{thm:A}).  The proof is two short valuation inductions and a
+change of frame; the transversality defect of the two passes is identically
+zero, an ultrametric orthogonality with no archimedean analogue.  The cost is
+relocated to arithmetic: certifying the computation requires starting
+precision $k \ge (3s+2m)(T-1)$, sharp in both directions
+(Theorem~\ref{thm:B}).  The linear-algebra core is a four-divisor law for
+sequences in $\GLtwo(\Qp)$ satisfying two cone axioms
+(Theorem~\ref{thm:C}), which covers the Jacobian sequences of generalised
+H\'enon maps of any degree.  Every intermediate identity was verified in
+exact arithmetic before being used; what is measured but not proved is
+stated as a conjecture with its data.
+\end{abstract}
+
+\maketitle
+\setcounter{tocdepth}{1}
+\tableofcontents
+
+\input{sections/intro}
+\input{sections/setup}
+\input{sections/results}
+\input{sections/proof-a}
+\input{sections/certification}
+\input{sections/core}
+\input{sections/numerics}
+\input{sections/generalisation}
+
+\bibliographystyle{amsplain}
+\bibliography{refs}
+
+\end{document}

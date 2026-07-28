@@ -1,0 +1,302 @@
+% Source: docs/NOTE.md §6 (The linear-algebra core).  Numbering map:
+%   NOTE.md Setup 6.1   = Setup 6.1 here  (setup:axioms)
+%   NOTE.md Theorem C   = Theorem 6.2     (thm:C)
+%   NOTE.md Lemma 6.2   = Lemma 6.3       (lem:shape)
+%   NOTE.md Lemma 6.4   = Lemma 6.4       (lem:rowssurvive)
+%   NOTE.md Cor 6.5     = Cor 6.5         (cor:fromC)
+%   NOTE.md Cor 6.6     = Cor 6.6         (cor:companion)
+%   NOTE.md Remark 6.7  = Remark 6.7      (rem:cost)
+\section{The linear-algebra core}\label{sec:core}
+
+The proof of \cref{sec:proofA} mentions the H\'enon map only through
+\cref{lem:cones}, and \cref{lem:cones} mentions it only to verify two cone
+conditions.  This section states what is left when the map is removed: a
+theorem about sequences in $\GLtwo(\Qp)$, with \cref{thm:A} as a corollary.
+The point of doing this is item~1 of \cref{sec:targets}---the factors of a
+Friedland--Milnor composition \cite{FriedlandMilnor} have different maps but
+the same cones---and the honest scope of the result is recorded in
+\cref{rem:cost}.
+
+\begin{setup}[the axioms]\label{setup:axioms}
+Fix an odd prime $p$, integers $s > 0$ and $m \ge 0$, and the cones of
+\cref{lem:cones},
+\[
+  \Cu = \{ (a,b) : v(a) - v(b) = s \}, \qquad
+  \Cs = \{ (a,b) : v(b) - v(a) = s+m \}.
+\]
+Let $J_0, \dots, J_{T-1} \in \GLtwo(\Qp)$.  Call the sequence
+\textbf{admissible} if for every $t$:
+\begin{itemize}
+\item[(H1u)] $J_t(\Cu) \subseteq \Cu$ and $v(J_t z) = v(z) - s$ for
+  $z \in \Cu$;
+\item[(H1s)] $J_t^{-1}(\Cs) \subseteq \Cs$ and
+  $v(J_t^{-1} z) = v(z) - (s+m)$ for $z \in \Cs$;
+\item[(H2)] $v(\det J_t) = m$.
+\end{itemize}
+No relation whatever is imposed between consecutive $J_t$, and no companion
+or other structure is imposed on any single one.  Put, as in
+\cref{def:lattices},
+\[
+  M_t = J_{t-1}\cdots J_0 \ (M_0 = I), \qquad
+  N_j = J_{T-j}^{-1}\cdots J_{T-1}^{-1} \ (N_0 = I),
+\]
+\[
+  \HF{t} = M_t\, p^k\Zp^2, \qquad \HB{t} = N_{T-t}\, p^k\Zp^2, \qquad
+  H_t = \HF{t} \cap \HB{t}.
+\]
+\end{setup}
+
+Along a H\'enon orbit $J_t^{-1} = K(v_{t+1})$ by the chain rule, so this
+$N_j$ is the $N_j$ of \cref{def:lattices}.
+
+\begin{theorem}[four-divisor law for admissible sequences]\label{thm:C}
+Let $J_0, \dots, J_{T-1}$ be admissible and $k \in \mathbb{Z}$.  Then for
+every $0 \le t \le T$
+\begin{alignat*}{3}
+  &\text{forward}  &\;\;d_1(\HF{t}) &= k - st,  &\;\;d_2(\HF{t}) &= k + (s+m)t, \\
+  &\text{backward} &\;\;d_1(\HB{t}) &= k - (s+m)(T-t), &\;\;d_2(\HB{t}) &= k + s(T-t), \\
+  &\text{smoothed} &\;\;d_1(H_t)    &= k + \min\bigl((s+m)t,\; s(T-t)\bigr), \\
+  &                &\;\;d_2(H_t)    &= k + \max\bigl((s+m)t,\; s(T-t)\bigr),
+\end{alignat*}
+and for $1 \le t \le T-1$ the transversality defect of
+$(\HF{t}, \HB{t})$ is $0$.
+\end{theorem}
+
+The proof needs one preliminary, which is also the finding of
+\cref{rem:cost}.
+
+\begin{lemma}[the axioms force a valuation shape]\label{lem:shape}
+Let $J = \begin{psmallmatrix} a & b \\ c & d \end{psmallmatrix} \in
+\GLtwo(\Qp)$ satisfy (H1u), (H1s), (H2).  Then
+\[
+  v(b) = 0, \qquad v(d) = -s, \qquad v(a) \ge s + m, \qquad v(c) = m,
+\]
+which is exactly the valuation pattern of the H\'enon companion matrix
+$\begin{psmallmatrix} 0 & 1 \\ -\delta & 2y \end{psmallmatrix}$ (there
+$a = 0$, $v(a) = \infty$).  Consequently
+\[
+  v(J) = -s, \qquad v(J^{-1}) = -(s+m), \qquad
+  J e_2 \in \Cu, \qquad J^{-1} e_1 \in \Cs.
+\]
+\end{lemma}
+
+\begin{proof}
+Let $z = (z_1, z_2) \in \Cu$ with $v(z_2) = 0$, so $v(z_1) = s$ and
+$v(z) = 0$.  By (H1u), $Jz \in \Cu$ with $v(Jz) = -s$; since the gap in
+$\Cu$ is $s$, this says the two coordinates of $Jz$ have valuations exactly
+$0$ and $-s$.
+
+\emph{First coordinate.}  $az_1 + bz_2$ must have valuation $0$ for
+\textbf{every} such $z$, and $v(az_1) \ge v(a) + s$, $v(bz_2) = v(b)$.  If
+$v(a) + s = v(b)$ with $a, b \ne 0$, take $z_1 = -(b/a)z_2$, which is
+admissible because $v(b/a) = s$; the first coordinate then vanishes and
+$Jz \notin \Cu$.  So the two terms never tie, the valuation is
+$\min(v(a) + s, v(b))$ identically, and that minimum is $0$.  Hence
+\[
+  \text{either (I) } v(b) = 0 \text{ and } v(a) > -s, \quad
+  \text{or (II) } v(a) = -s \text{ and } v(b) > 0.
+\]
+
+\emph{Second coordinate.}  Identically, $cz_1 + dz_2$ has valuation $-s$ for
+every such $z$, $v(c) + s \ne v(d)$ (else choose $z_1 = -(d/c)z_2$,
+admissible since $v(d/c) = s$, killing the coordinate), and
+$\min(v(c) + s, v(d)) = -s$:
+\[
+  \text{either (i) } v(d) = -s \text{ and } v(c) > -2s, \quad
+  \text{or (ii) } v(c) = -2s \text{ and } v(d) > -s.
+\]
+
+\emph{Three of the four combinations are impossible.}  In (I)+(ii),
+$v(bc) = -2s$ while $v(ad) > -2s$, so $v(\det J) = -2s < 0 \le m$,
+contradicting (H2); in (II)+(i), $v(ad) = -2s$ while $v(bc) > -2s$, the same
+contradiction.  For (II)+(ii) use (H1s): write
+$J^{-1} = (\det J)^{-1}\begin{psmallmatrix} d & -b \\ -c & a
+\end{psmallmatrix}$ and take $z \in \Cs$ with $v(z_1) = 0$,
+$v(z_2) = s + m$.  Then $J^{-1}z \in \Cs$ with $v(J^{-1}z) = -(s+m)$, so its
+first coordinate has valuation exactly $-(s+m)$, i.e.\
+$v(dz_1 - bz_2) = m - (s+m) = -s$.  But in (II)+(ii)
+$v(dz_1) = v(d) > -s$ and $v(bz_2) = v(b) + s + m > -s$, so that valuation is
+$> -s$.  Hence (I) and (i) hold: $v(b) = 0$, $v(a) > -s$, $v(d) = -s$,
+$v(c) > -2s$.
+
+\emph{The value of $v(c)$.}  With $z \in \Cs$ as above, $J^{-1}z \in \Cs$ has
+gap $s+m$ and minimum $-(s+m)$, so its \textbf{second} coordinate has
+valuation exactly $0$, i.e.\ $v(-cz_1 + az_2) = m$.  Here $v(cz_1) = v(c)$
+and $v(az_2) = v(a) + s + m > m$ by (I).  If $v(c) > m$ both terms exceed $m$
+and so does the sum; therefore $v(c) \le m$, no tie is possible, and the
+valuation is $v(c)$.  Hence $v(c) = m$.
+
+\emph{The value of $v(a)$: (H2) pins it far above $-s$.}  With $v(b) = 0$ and
+$v(c) = m$ now exact, $v(bc) = m$, while $v(ad) = v(a) - s$.  If
+$v(a) < s + m$ then $v(ad) < m = v(bc)$, the two terms of
+$\det J = ad - bc$ cannot tie, and $v(\det J) = v(a) - s < m$, contradicting
+(H2).  Hence $v(a) \ge s + m$ (with $a = 0$, $v(a) = \infty$, allowed).  The
+bound is attained: $v(a) = s + m$ is admissible whenever the leading terms of
+$ad$ and $bc$ do not cancel to order $> m$.  This step matters---the interval
+$-s < v(a) < s + m$ that the cone analysis alone leaves open is
+\emph{empty}, and \cref{lem:rowssurvive}'s base cases below consume exactly
+that: the top row of $M_1 = J_0$ has valuation $\min(v(a), 0)$, which is the
+claimed $0$ only because $v(a) \ge s + m > 0$, and the bottom row of
+$N_1 = J^{-1}$ has valuation $-m + \min(m, v(a))$, which is the claimed $0$
+only because $v(a) \ge m$.  (The weaker $v(a) > -s$, which is all the cone
+analysis gives, is insufficient for both as soon as $s \ge 2$, resp.\
+$m \ge 1$.)
+
+The consequences are immediate:
+$v(J) = \min(v(a), 0, m, -s) = -s$ because $m \ge 0 > -s$ and
+$v(a) \ge s + m > -s$;
+$v(J^{-1}) = -m + \min(-s, 0, m, v(a)) = -(s+m)$;
+$Je_2 = (b, d)$ has gap $0 - (-s) = s$; and $J^{-1}e_1 = (d, -c)/\det J$ has
+coordinate valuations $-(s+m)$ and $0$, gap $s+m$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:C}]
+\emph{Lower bounds on $d_1$.}  By \cref{lem:shape}, $v(J_t) = -s$ and
+$v(J_t^{-1}) = -(s+m)$ for every $t$, so $v(M_t) \ge -st$ and
+$v(N_j) \ge -(s+m)j$ because the valuation of a matrix product is at least
+the sum of the valuations.  Since $d_1(A\Zp^2) = v(A)$,
+\[
+  d_1(\HF{t}) \ge k - st, \qquad d_1(\HB{T-j}) \ge k - (s+m)j.
+\]
+
+\emph{Matching upper bounds.}  Put $u_t = M_t\, p^k e_2$ and
+$w_j = N_j\, p^k e_1$.  By \cref{lem:shape},
+$u_1 = p^k J_0 e_2 \in \Cu$ and $w_1 = p^k J_{T-1}^{-1} e_1 \in \Cs$, with
+$v(u_1) = k - s$ and $v(w_1) = k - (s+m)$.  Applying (H1u) and (H1s)
+repeatedly,
+\begin{gather*}
+  u_t \in \HF{t} \cap \Cu \text{ with } v(u_t) = k - st, \\
+  w_j \in \HB{T-j} \cap \Cs \text{ with } v(w_j) = k - (s+m)j
+\end{gather*}
+for all $t, j \ge 1$.  As $d_1$ is the minimum valuation attained on the
+lattice, this bounds $d_1$ above by the same quantities, so both are
+equalities.  The second divisors follow from $d_1 + d_2 = v(\det)$, which is
+$2k + mt$ forward and $2k - mj$ backward by (H2).
+
+\emph{The rest is \cref{sec:proofA} verbatim.}  The remaining steps consume
+only the divisor values just established, the cone memberships of $u_t$ and
+$w_j$, the two gaps $s$ and $s+m$, and the margin $2s + m > 0$---no property
+of the matrices beyond those.  Concretely: the second half of
+\cref{lem:minimal} (every minimal vector of $\HF{t}$ lies in $\Cu$, because
+the divisor gap $(2s+m)t$ exceeds $s$, and dually for $\HB{t}$);
+\cref{lem:defect} (the determinant of the two minimal vectors has valuation
+$d_1(\HF{t}) + d_1(\HB{t})$ exactly, its two terms being separated by
+$2s+m$, so the defect is $0$ and the normalised pair is a unimodular frame);
+\cref{lem:diagonal} (both lattices are diagonal in that frame); and the case
+analysis proving \cref{thm:A}, which takes the larger exponent in each
+direction, and treats $t = 0$ and $t = T$ by the ball argument.  Substituting
+the same four values gives the smoothed line.
+\end{proof}
+
+\begin{lemma}[the row valuations, hence the projections, also survive]\label{lem:rowssurvive}
+For an admissible sequence and $1 \le t, j \le T$, the rows of $M_t$ have
+valuations $-s(t-1)$ (top) and $-st$ (bottom), and the rows of $N_j$ have
+valuations $-(s+m)j$ (top) and $-(s+m)(j-1)$ (bottom).  Consequently
+\cref{cor:fbdivisors}'s projection exponents hold verbatim:
+\begin{alignat*}{2}
+  w_x(\HF{t}) &= k - s(t-1), &\qquad w_y(\HF{t}) &= k - st, \\
+  w_x(\HB{t}) &= k - (s+m)j, &\qquad w_y(\HB{t}) &= k - (s+m)(j-1),
+  \qquad j = T - t.
+\end{alignat*}
+\end{lemma}
+
+\begin{proof}
+This is \cref{lem:rows}'s induction with the companion entries replaced by
+the shape of \cref{lem:shape}.  Writing $R, S$ for the top and bottom rows of
+$M_t$, the rows of $M_{t+1} = J_t M_t$ are $aR + bS$ and $cR + dS$.  For the
+first, $v(aR) > -s - s(t-1) = -st$ and $v(bS) = -st$, so in the coordinate
+attaining $v(S) = -st$ the second term strictly dominates and the row
+valuation is exactly $-st$.  For the second, $v(cR) \ge m - s(t-1)$ and
+$v(dS) = -s(t+1)$, separated by $m + 2s > 0$, so it is exactly $-s(t+1)$.
+The base case $t = 1$ is \cref{lem:shape}'s shape read off
+$M_1 = J_0$---\emph{including} the sharp bound $v(a) \ge s + m$: the top row
+$(a, b)$ has valuation $\min(v(a), 0)$, which is $0 = -s(t-1)$ because
+$v(a) > 0$, and not merely because $v(a) > -s$, which would allow a negative
+top-row valuation for $s \ge 2$.  Backward, the rows of
+$N_{j+1} = J_{T-j-1}^{-1} N_j$ are $(dR - bS)/\det$ and
+$(-cR + aS)/\det$; the first has terms of valuations $-(s+m)(j+1)$ and
+$-m - (s+m)(j-1)$, separated by $2s + m > 0$; the second has
+$v(cR/\det) = -(s+m)j$ and $v(aS/\det) > -(s+m)j$.  The backward base case
+$j = 1$ reads the rows off
+$N_1 = J_{T-1}^{-1} = (\det)^{-1}\begin{psmallmatrix} d & -b \\ -c & a
+\end{psmallmatrix}$: the top row has valuation $-m + \min(-s, 0) = -(s+m)$ as
+claimed, and the bottom row $-m + \min(m, v(a)) = 0$---again by the sharp
+bound, since $v(a) \ge s + m \ge m$, where $v(a) > -s$ alone would allow
+$-m + v(a) < 0$ whenever $m \ge 1$.  The projection statements follow as in
+\cref{cor:fbdivisors}, $\prj_x$ being generated by the top row and $\prj_y$
+by the bottom row.
+\end{proof}
+
+This matters because \cref{sec:proofB}'s budget is computed from the
+projection exponents, not from the elementary divisors.
+\Cref{lem:rowssurvive} says that input is available for any admissible
+sequence; what does \textbf{not} transfer is the rest of \cref{sec:proofB},
+which is about the quadratic remainder of a specific map and not about its
+Jacobians.
+
+\begin{corollary}[Theorem \ref{thm:A}]\label{cor:fromC}
+\cref{thm:A}, for orbit segments, is the case of \cref{thm:C} in which
+$J_t = J(v_t)$ along an orbit segment in $\Julia(f)$.  (\Cref{sec:proofA}
+proves \cref{thm:A} for every $s$-admissible sequence, orbit or not; the
+route through \cref{thm:C} needs the orbit relation, because
+\cref{setup:axioms} builds the backward products from $J_t^{-1}$, which
+agrees with $K(v_{t+1})$ only along an orbit.)
+\end{corollary}
+
+\begin{proof}
+(H1u) and (H2) are \cref{lem:cones}(1) and $\det J = \delta$.  For (H1s), the
+chain rule gives $J(v_t)^{-1} = K(v_{t+1})$ and $v_{t+1} \in \Julia(f)$ is
+again $s$-admissible, so \cref{lem:cones}(2) applies to it.
+\end{proof}
+
+\begin{corollary}[companion Jacobians of any degree]\label{cor:companion}
+Let $g(x, y) = (y,\, P(y) - \delta x)$ with $\deg P \ge 2$,
+$v(\delta) = m \ge 0$, and let $(v_t)$ be a sequence of points at which
+$v(P'(y_t)) = -s < 0$.  Then the Jacobians
+$J_t = \begin{psmallmatrix} 0 & 1 \\ -\delta & P'(y_t) \end{psmallmatrix}$
+are admissible, so \cref{thm:C} applies to them.
+\end{corollary}
+
+\begin{proof}
+The computation of \cref{lem:cones} uses $2y_t$ only through its valuation
+$-s$; replacing it by $P'(y_t)$ changes nothing.
+\end{proof}
+
+This is the linear half of item~1 of \cref{sec:targets}: for a
+Friedland--Milnor composition $g_n \circ \cdots \circ g_1$ the Jacobian
+sequence over one cycle is a concatenation of such factors.  Two caveats.  It
+is only the linear half---the missing ingredient is a horseshoe theorem
+guaranteeing the hypothesis $v(P') = -s$ on an invariant set, which is
+exactly what \cite{ADP} supplies for a single quadratic map and what is not
+available for compositions.  And \cref{setup:axioms} fixes \textbf{one} pair
+of cones, so a composition is covered only when every factor has the same $s$
+and the same $m$; distinct $(s_i, m_i)$ would need a moving-cone version of
+\cref{thm:C}, which is not proved here.
+
+\begin{remark}[what the hypotheses really cost]\label{rem:cost}
+\Cref{thm:C} is stated for arbitrary matrices, but \cref{lem:shape} shows the
+axioms are not as permissive as that sounds: any admissible $J$ has the
+valuation shape of a H\'enon companion matrix, with all four entries free but
+their valuations pinned---$v(b) = 0$, $v(d) = -s$, $v(c) = m$ exactly, and
+$v(a) \ge s + m$, the corner H\'enon fills with $a = 0$.  The lower bound on
+$v(a)$ is forced by (H2), not by the cones, and it is exactly what the row
+induction of \cref{lem:rowssurvive} consumes; the boundary case
+$v(a) = s + m$, which no H\'enon Jacobian exercises, is covered by the
+accompanying test suite.  The generalisation is therefore not ``the law needs
+nothing about H\'enon''; it is ``the law needs nothing about H\'enon beyond a
+valuation shape that the cone axioms themselves force''.  What is genuinely
+gained is the removal of \emph{orbit} structure---nothing relates consecutive
+$J_t$, so \cref{sec:proofA}'s $s$-admissibility hypothesis is not used---and
+the removal of the companion \emph{form}, which is what \cref{cor:companion}
+and the composition programme need.  It is worth stating in this direction
+because the converse reading, that cone-preservation alone is a weak
+hypothesis, is false.
+\end{remark}
+
+The four-divisor law and the defect-$0$ statement were checked numerically at
+all three levels of generality---generalised-companion sequences, conjugates
+of the diagonal model with all entries generic and eigendirections moving at
+each step, and matrices found by rejection sampling against the hypotheses
+with no construction recipe at all---as were \cref{lem:shape}, its
+consequences, and \cref{lem:rowssurvive}, over the same six $(p, s, m)$
+regimes as \cref{sec:numerics}.

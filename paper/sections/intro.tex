@@ -1,0 +1,155 @@
+% Source: docs/OVERVIEW.md §1-2 (motivation, main idea), §5 (positioning).
+% Claims are tagged proved / measured / conjectured exactly as the docs tag them.
+\section{Introduction}\label{sec:intro}
+
+\subsection{The update step is missing}
+
+When one computes over $\Qp$ one carries finitely many digits, and every
+operation degrades them.  The standard way to say this precisely is the
+lattice-precision framework of Caruso, Roe and Vaccon \cite{CRV14}: instead of
+a scalar digit counter, carry a \emph{lattice} $H \subset \Qp^n$, so that the
+true value is guaranteed to lie in the coset $v + H$, and push it forward
+through a map $f$ by its differential, $H \mapsto Df(v)\cdot H$.  The lattice
+is sharper than a counter because it knows that error in different directions
+has different sizes, and it is exact rather than heuristic: as long as the
+linearisation absorbs the map's nonlinear remainder, the coset is not an
+estimate of where the true value is, it is a proof.
+
+That framework is structurally \emph{forward-only}.  In filtering language it
+is exactly the \emph{prediction} step of a Kalman filter \cite{Kalman}:
+propagate the uncertainty through the dynamics, and watch it grow.  What a
+filter does next is the \emph{update} step---fold in a measurement---and what
+a Rauch--Tung--Striebel smoother \cite{RTS} does is run the whole thing
+backwards as well and intersect the two, so that the estimate at an interior
+time is conditioned on information from both sides.  In the $p$-adic setting
+the update step has no obvious meaning: there are no noisy observations to
+fold in.
+
+The observation this paper is built on is that for an \emph{automorphism}
+there is a second source of information, and it is free.  If $f$ is invertible
+and the endpoint $v_T$ is known to $k$ digits, one can run the differential
+\emph{backwards} from time $T$ and obtain a second certified coset at every
+interior time.  Both cosets contain the truth, so their intersection does too.
+That intersection is the update step, and the resulting two-sided pass is a
+genuine smoother---exact rather than Gaussian.
+
+Whether this buys anything is not obvious in advance.  The forward pass loses
+digits in the unstable direction; the backward pass loses them in the stable
+direction; whether the two cosets are transverse enough for the intersection
+to be small is a real question, and over $\mathbb{R}$ the analogous
+construction always pays a \emph{wrapping} tax---interval methods lose a
+constant per step even in the best case.  The answer here turns out to be as
+good as it could possibly be, and for a reason specific to the ultrametric.
+
+The test case is the $p$-adic H\'enon map $f(x,y) = (y,\, y^2 + c - \delta x)$
+restricted to its horseshoe, where Allen, DeMark and Petsche \cite{ADP} prove
+$f$ is conjugate to the two-sided $2$-shift and every point of the invariant
+set has $|x| = |y| = p^s$.  The eigenvalue valuations are $\{-s,\, s+m\}$ with
+$m = v(\delta) \ge 0$: genuine expansion and genuine contraction.
+
+\subsection{The main idea}\label{sec:idea}
+
+Fix a window $0 \le t \le T$.  Start from balls of radius $p^{-k}$ at both
+ends, push one forward and one backward, and intersect:
+\begin{align*}
+  \HF{t} &= J_{t-1}\cdots J_0 \cdot p^k\Zp^2 && \text{(prediction from time $0$)}\\
+  \HB{t} &= (J_{T-1}\cdots J_t)^{-1} \cdot p^k\Zp^2 && \text{(prediction from time $T$, backwards)}\\
+  H_t    &= \HF{t} \cap \HB{t} && \text{(the smoother).}
+\end{align*}
+The forward pass loses $s$ digits per step in its worst direction; the
+backward pass loses $s+m$ per step in \emph{its} worst direction.  The point
+is that these are different directions.  The forward pass's worst direction is
+the unstable one, the backward pass's is the stable one, and each pass is
+\emph{sharp} in the direction the other one is losing.  Intersecting recovers
+what each threw away.
+
+What makes this exact rather than merely helpful is that over $\Qp$ the two
+directions are not just uniformly transverse---they are \emph{orthogonal}, in
+the strong sense that the two terms of the relevant $2\times 2$ determinant
+have valuations differing by $2s + m > 0$, so ultrametric addition can never
+cancel them.  There is no wrapping effect to pay.  The transversality defect
+is $0$, identically, not asymptotically.  That single margin is what the whole
+proof runs on, and it is why the archimedean analogue of this statement is an
+inequality while this one is an equality.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/headline.pdf}
+  \caption{The headline case: $p = 3$, $s = 1$, $m = 0$, starting precision
+  $k = 80$, a window of $T = 24$ steps.  Forward-only tracking falls from
+  $80$ digits to $56$, linearly---and the lattice buys \emph{nothing} over a
+  naive scalar digit counter in its worst direction here; the two curves
+  coincide exactly.  The lattice's whole advantage in the prediction-only
+  setting is anisotropy (right panel), which grows at $2s+m$.  The smoothed
+  track never drops below its starting $80$ digits and peaks at $92$ in the
+  middle of the window.  Bounded precision comes from the update step, not
+  from the lattice representation.}
+  \label{fig:headline}
+\end{figure}
+
+\subsection{Contributions}\label{sec:contributions}
+
+All proofs are self-contained: no step of any proof invokes an external
+result.  Two works are cited, neither as an assumption.  \cite{ADP} makes the
+standing hypothesis non-vacuous: it supplies the horseshoe on which
+$v(x) = v(y) = -s$ holds, so the theorems below are about a non-empty set; a
+reader willing to take \cref{def:admissible} as given needs nothing from it.
+\cite{CRV14} is the origin of the lattice-precision formalism---carry a
+lattice $H$, certify $v^{\mathrm{true}} \in v + H$, propagate by the
+differential; its recursion is forward-only, and the object studied here is
+the intersection of a forward and a backward pass.
+
+\begin{enumerate}
+\item \emph{Proved} (\cref{thm:A}): for every $s$-admissible sequence, every
+  window length $T$ and every starting precision $k$, all four elementary
+  divisors of the forward, backward and smoothed lattices are given by an
+  exact closed formula; the smoothed worst-direction precision is a skewed
+  tent $d_1(H_t) = k + \min((s+m)t,\, s(T-t)) \ge k$.
+\item \emph{Proved} (\cref{thm:B}): every step of both passes is exact if and
+  only if $k \ge (3s+2m)(T-1)$---a sharp certification budget, correcting the
+  natural forward-rate guess, which fails for $m > 0$
+  (\cref{sec:counterexample}).
+\item \emph{Proved} (\cref{thm:C}): the linear-algebra core---a four-divisor
+  law for sequences in $\GLtwo(\Qp)$ obeying two cone axioms, with
+  \cref{thm:A} as a corollary and companion Jacobians of any degree covered
+  (\cref{cor:companion}).
+\item \emph{Proved}, smaller: the thresholds in the attractor regime $s = 0$
+  (\cref{prop:attractor}); a fixed-lag online filter holding $k$ digits at
+  bounded memory, $k + sL$ with reporting delay $L$ (\cref{cor:fixedlag});
+  the degree-$d$ certification budget does not see the degree, at the lattice
+  level (\cref{prop:degree}).
+\item \emph{Measured, not proved}: the threshold $k_C = 2(s+m)(T-2) + m$
+  below which the tent law itself fails, an exact fit in $36$ grid cells and
+  $7$ out-of-sample cells, stated as \cref{conj:kc} with its data; and the
+  equality direction of the fixed-lag law.
+\item \emph{Open} (\cref{op:graceful}): what happens between $k_C$ and the
+  exactness budget is enclosed but not described by any proved law.
+\end{enumerate}
+
+Throughout, every claim carries one of three tags: \emph{proved} (a complete
+proof appears here), \emph{measured} (verified in exact arithmetic over the
+stated grid, no proof), or \emph{conjectured}.  The numerics are exact
+integer and rational arithmetic with assertions---no floating point---and
+every intermediate identity was checked before being relied on
+(\cref{sec:numerics}).
+
+\subsection{Positioning}\label{sec:positioning}
+
+Against Caruso--Roe--Vaccon \cite{CRV14,CRV15,ZpL}: their framework is
+forward-only, and we found nothing in that line, or citing it, that exploits
+invertibility to run the differential backwards and intersect.  Searches for
+a $p$-adic or ultrametric Kalman or smoother analogue come up empty.  Against
+the line of \cite{ADP} in non-archimedean dynamics: the recent $p$-adic
+shadowing literature is qualitative and forward-time, so a digit-exact
+\emph{two-sided} shadowing statement---endpoints known to $k$ digits
+determine the interior exactly, with a certified cost---is a different kind
+of result.  Against validated numerics over $\mathbb{R}$: multiple shooting
+is classical, but interval methods always pay the wrapping tax, and the
+exportable point is that the ultrametric analogue is an equality because
+transversality is orthogonality.
+
+This paper resolves no named open problem.  The claim is: first two-sided
+precision tracking in the ultrametric setting, with an exact law and an
+exact certification cost.  The referee risk is not falsity but
+``\cref{thm:A} is easy once stated''---to which the defence is that the
+statement is the contribution.

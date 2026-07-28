@@ -1,0 +1,112 @@
+% Source: docs/NOTE.md §1 (Setup).  Definitions 1.1-1.3 there are
+% Definitions 2.1-2.3 here (amsart numbers by section):
+%   NOTE.md Def 1.1 (admissible sequence)     = Def 2.1  (def:admissible)
+%   NOTE.md Def 1.2 (precision lattices)      = Def 2.2  (def:lattices)
+%   NOTE.md Def 1.3 (transversality defect)   = Def 2.3  (def:defect)
+\section{Setup}\label{sec:setup}
+
+Let $p$ be an odd prime, $K = \Qp$, $v = v_p$ the valuation normalised by
+$v(p) = 1$, extended to vectors and matrices by
+\[
+  v(z_1, z_2) = \min(v(z_1), v(z_2)), \qquad
+  v(A) = \min_{i,j} v(A_{ij}).
+\]
+Fix $c, \delta \in \Qp$ with $\delta \ne 0$ and consider the H\'enon map and
+its inverse
+\[
+  f(x, y) = (y,\; y^2 + c - \delta x), \qquad
+  f^{-1}(x, y) = \bigl((x^2 + c - y)/\delta,\; x\bigr),
+\]
+with Jacobians
+\begin{gather*}
+  J(x,y) = Df(x,y) = \begin{pmatrix} 0 & 1 \\ -\delta & 2y \end{pmatrix},
+  \\
+  K(x,y) = Df^{-1}(x,y) = \begin{pmatrix} 2x/\delta & -1/\delta \\ 1 & 0 \end{pmatrix},
+\end{gather*}
+so that $\det J = \delta$ and $\det K = 1/\delta$.
+
+\subsection*{Standing hypotheses (the horseshoe regime)}
+Assume that $|c| > \max(1, |\delta|^2)$, that $-c = \gamma^2$ is a square
+in $\Qp$, and that $v(\delta) \ge 0$.  Write
+\[
+  s = -v(\gamma) > 0, \qquad m = v(\delta) \ge 0.
+\]
+By \cite[Thm~1(a),(e)]{ADP} the filled Julia set $\Julia(f)$ is non-empty and
+$f|_{\Julia(f)}$ is topologically conjugate to the two-sided full $2$-shift;
+moreover every point of $\Julia(f)$ satisfies $|x| = |y| = |\gamma| = p^s$,
+i.e.\ $v(x) = v(y) = -s$.  Only that last fact is ever used, and it is used
+only \emph{here}, to know that \cref{def:admissible}'s hypothesis has
+instances: no proof in
+\crefrange{sec:proofA}{sec:core} refers back to \cite{ADP}, and the shift
+conjugacy is quoted for context and never used at all.  The standing
+hypotheses above play the same role---they are the conditions under which
+\cite{ADP} produces the horseshoe, not conditions any argument below
+consumes.
+
+In particular the characteristic polynomial $\lambda^2 - 2y\lambda + \delta$
+has Newton polygon with vertices $(0, m)$, $(1, -s)$, $(2, 0)$, so the
+eigenvalue valuations are $\{-s,\, s+m\}$ at every point of $\Julia(f)$, with
+no tangency events ($p$ is odd, so $v(2y) = -s$).
+
+\begin{definition}[admissible sequence]\label{def:admissible}
+A finite sequence $v_0, \dots, v_T \in \Qp^2$, $v_t = (x_t, y_t)$, is
+\emph{$s$-admissible} if $v(x_t) = v(y_t) = -s$ for $0 \le t \le T$.
+\end{definition}
+
+Every orbit segment in $\Julia(f)$ is $s$-admissible.  Everything below is
+proved for arbitrary $s$-admissible sequences; \textbf{no orbit relation
+between consecutive $v_t$ is ever used}, so in particular periodicity plays
+no role and the results apply verbatim to orbit segments of infinite
+aperiodic orbits, and to the perturbed representatives that a tracking
+algorithm actually holds (\cref{sec:proofB}, Step~1).
+
+\begin{definition}[precision lattices]\label{def:lattices}
+Fix an $s$-admissible sequence, an integer $k$, and write $J_t = J(v_t)$,
+$K_t = K(v_t)$.  Put
+\[
+  M_t = J_{t-1} \cdots J_0 \quad (M_0 = I), \qquad
+  N_j = K_{T-j+1} \cdots K_T \quad (N_0 = I),
+\]
+and define the \textbf{forward}, \textbf{backward} and \textbf{smoothed}
+lattices
+\[
+  \HF{t} = M_t \cdot p^k\Zp^2, \qquad
+  \HB{t} = N_{T-t} \cdot p^k\Zp^2, \qquad
+  H_t = \HF{t} \cap \HB{t}.
+\]
+\end{definition}
+
+Because $K(v_i) = J(v_{i-1})^{-1}$ along an orbit, $\HB{t}$ is the pullback
+$(J_{T-1} \cdots J_t)^{-1}\, p^k\Zp^2$, i.e.\ the prediction from time $T$
+run backwards.
+
+\subsection*{Notation}
+For a rank-$2$ $\Zp$-lattice $L \subset \Qp^2$ let $d_1(L) \le d_2(L)$ be its
+elementary-divisor exponents: $L = A\Zp^2$ with
+$A = U \cdot \diag(p^{d_1}, p^{d_2}) \cdot V$, $U, V \in \GLtwo(\Zp)$.  Then
+$d_1(L) = \min\{v(z) : z \in L\}$ (equivalently, $p^{d_1}\Zp^2$ is the
+smallest ball containing $L$), $d_1(L) = v(A)$, and
+$d_1 + d_2 = v(\det L)$.  Here $d_1$ is the number of guaranteed digits in
+the \emph{worst} direction; it may be negative.  Write $w_x(L)$, $w_y(L)$ for
+the exponents of the coordinate projections, $\prj_x(L) = p^{w_x}\Zp$ and
+$\prj_y(L) = p^{w_y}\Zp$.
+
+\begin{definition}[transversality defect]\label{def:defect}
+Call $u \in L$ \emph{minimal} if $v(u) = d_1(L)$.  For two lattices $L, L'$
+with $d_1 < d_2$ in each (so that each has a distinguished worst direction)
+put
+\[
+  \defect(L, L') = \min\bigl\{ v(\det[u \mid u']) : u \in L,\; u' \in L'
+  \text{ minimal} \bigr\} - d_1(L) - d_1(L').
+\]
+\end{definition}
+
+Each term $v(\det[u \mid u']) \ge v(u) + v(u') = d_1(L) + d_1(L')$ because
+every entry of the determinant is a product of one coordinate from each, so
+$\defect \ge 0$ always.  $\defect(L, L') = 0$ says the two worst directions
+are ultrametrically \emph{orthogonal}: the two terms of the determinant
+cannot cancel, and the normalised minimal vectors form a $\Zp$-basis of
+$\Zp^2$ (\cref{lem:defect}).  Positive defect is cancellation---the two
+passes are partly informative about the same direction and their intersection
+gains less than the tent of \cref{thm:A} predicts.  The quantity is undefined
+for a ball $d_1 = d_2$, which has no worst direction.

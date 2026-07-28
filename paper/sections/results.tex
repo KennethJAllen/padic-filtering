@@ -1,0 +1,136 @@
+% Source: docs/NOTE.md §2 (Statements).  Numbering map:
+%   NOTE.md Theorem A        = Theorem 3.1  (thm:A)
+%   NOTE.md Theorem B'       = Theorem 3.2  (thm:B)
+%   NOTE.md Remark 2.1       = Remark 3.3   (rem:forwardbudget)
+%   NOTE.md Open Problem 1   = Open Problem 3.4 (op:graceful)
+%   NOTE.md Conjecture 2.2   = Conjecture 3.5   (conj:kc)
+\section{Main results}\label{sec:results}
+
+\begin{theorem}[exact smoothing, unconditional]\label{thm:A}
+For the lattices of \cref{def:lattices}---pure Jacobian products---over any
+$s$-admissible sequence, and for every $T$, every $t$, and every $k \in
+\mathbb{Z}$, all four divisors are given exactly:
+\begin{alignat*}{3}
+  &\text{forward}  &\;\;d_1(\HF{t}) &= k - st,  &\;\;d_2(\HF{t}) &= k + (s+m)t, \\
+  &\text{backward} &\;\;d_1(\HB{t}) &= k - (s+m)(T-t), &\;\;d_2(\HB{t}) &= k + s(T-t), \\
+  &\text{smoothed} &\;\;d_1(H_t)    &= k + \min\bigl((s+m)t,\; s(T-t)\bigr), \\
+  &                &\;\;d_2(H_t)    &= k + \max\bigl((s+m)t,\; s(T-t)\bigr).
+\end{alignat*}
+In particular $d_1(H_t) \ge k$ for all $t$.
+\end{theorem}
+
+Every orbit segment in $\Julia(f)$ is such a sequence, so the law holds in
+particular along the horseshoe; but the horseshoe is where the sequences come
+from, not something the proof uses.
+
+Throughout, $C$ denotes the constant of the conjecture this project started
+from, $d_1(H_t) \ge k + s\min(t, T-t) - C$ with $C$ uniform in $T$;
+\cref{thm:A} gives $C = 0$, and the numerics of \cref{sec:numerics} confirm
+it as an equality rather than a bound.  (Its $T$-uniformity, however, is
+false for the \emph{certified} lattices without the budget of \cref{thm:B}
+---see \cref{sec:counterexample} and \cref{op:graceful}.)
+
+The smoothed law is a tent, but a \textbf{skewed} one: the forward pass loses
+$s$ digits per step and the backward pass $s + m$ (the extra $m$ is the
+division by $\delta$ in $f^{-1}$), so the peak sits at
+\[
+  t^* = \frac{sT}{2s+m}, \qquad d_1(H_{t^*}) = k + \frac{s(s+m)T}{2s+m},
+\]
+which is $T/2$ and $k + sT/2$ only when $\delta$ is a unit.  (When $t^*$ is
+not an integer the peak is attained at a neighbouring integer $t$, within
+$s+m$ of the stated value.)  The symmetric form $k + s\min(t, T-t)$ is a
+valid lower bound for $m > 0$ but is not tight.
+
+\cref{thm:A} is proved in \cref{sec:proofA}.  It is a statement about
+\emph{idealised} lattices---pure Jacobian products.  An algorithm cannot
+compute those directly; it propagates a coset, and each propagation is exact
+only while the map's quadratic remainder is absorbed by the propagated
+lattice.  \cref{sec:proofB} determines exactly when that holds.
+
+\begin{theorem}[certified smoothing, sharp budget]\label{thm:B}
+Let $T \ge 2$.  Run the two passes with the step of \cref{def:step}, starting
+from $v_0^{\mathrm{true}} + p^k\Zp^2$ and $v_T^{\mathrm{true}} + p^k\Zp^2$.
+Then
+\[
+  \text{every step of both passes is exact}
+  \iff
+  k \ge (3s + 2m)(T - 1).
+\]
+When it holds, the computed lattices coincide with those of
+\cref{def:lattices}, so \cref{thm:A} applies to them verbatim, and
+$v_t^{\mathrm{true}} \in v_t + H_t$ at every $0 \le t \le T$.
+
+The two passes have different horizons: the forward one is exact at the step
+$t \to t+1$ iff $(3s+m)t \le k - m$, the backward one at $j \to j+1$ iff
+$(3s+2m)j \le k$.
+\end{theorem}
+
+The ``iff'' is an iff about \emph{exactness}, which is what the budget is a
+budget for.  It is \textbf{not} a claim that the enclosure
+$v_t^{\mathrm{true}} \in v_t + H_t$ fails below the budget: inflation
+(\cref{def:step}(b)) preserves the enclosure unconditionally, at the price of
+a lattice strictly larger than \cref{def:lattices}'s, to which \cref{thm:A}
+no longer applies.  What is unknown below the budget is not whether the truth
+is enclosed but how large the enclosure becomes---\cref{op:graceful}.
+
+\begin{remark}[an earlier budget, and why it fails]\label{rem:forwardbudget}
+The natural first guess is the \emph{forward} rate:
+$k \ge (3s+m)T + s + m$.  That is what the forward exactness threshold alone
+gives, and it is correct when $\delta$ is a unit.  It is \textbf{insufficient}
+as soon as $m > 0$, because the backward remainder carries an extra factor
+$1/\delta$ and so pays $3s+2m$ per step.  \Cref{sec:counterexample} gives an
+explicit counterexample ($p = 3$, $s = 1$, $m = 2$, $T = 10$) and the exact
+arithmetic of the discrepancy.
+\end{remark}
+
+\begin{openproblem}[graceful degradation]\label{op:graceful}
+Below the threshold of \cref{thm:B} some step inflates, the certified
+lattices are strictly larger than the idealised ones, and the equality of
+\cref{thm:A} fails for them.  Numerically the \emph{conclusion}
+$d_1(H_t) \ge k$ survives well past that point---inflation at the far end of
+a pass lands where the other arm of the tent is binding, so it does not move
+$d_1$---and the observed loss grows only once inflation reaches the binding
+arm.  Nothing in this paper proves any of that: past the first inflation the
+lattices are no longer Jacobian products, so the inductions of
+\cref{sec:proofA} do not apply, and the object to track is an inflated
+divisor pair satisfying a max-recursion rather than a product recursion.
+\textbf{The threshold at which $d_1(H_t) \ge k$ fails is unknown}, and any
+claim that the conclusion ``degrades gracefully'' below \cref{thm:B}'s budget
+should be cited as a conjecture, not as a result of this paper.  The
+conjecture now has a precise form:
+\end{openproblem}
+
+\begin{conjecture}[the $C = 0$ threshold; measured, not proved]\label{conj:kc}
+Let $k_C(T)$ be the smallest $k$ such that the certified smoothed lattices
+satisfy $d_1(H_t) \ge k + \min((s+m)t,\, s(T-t))$ for every $t$ (i.e.\
+$C = 0$) at every measured $k' \ge k$.  Then
+\[
+  k_C(T) = 2(s+m)(T-2) + m,
+  \qquad\text{equivalently}\qquad
+  k_{\mathrm{exact}} - k_C = s(T+1) + m.
+\]
+\end{conjecture}
+
+The evidence (\cref{sec:numerics}; \texttt{experiments/exp\_c\_threshold.py}):
+exact fit in all $36$ cells of a grid over six regimes ($s \in \{1,2\}$,
+$m \in \{0,1,2\}$, $p \in \{3,5\}$; $T = 8 \dots 32$, each $k_C$ found by
+bisection and the boundary then verified by direct scan), and in $7$
+out-of-sample cells ($T = 6$ and $48$, $s = 3$, $p = 7$) that played no part
+in reading off the form.  The failure profile at $k_C - 1$ is the same in
+every cell: $C = 1$ exactly, attained at $t = 1$---and also at $t = T-1$
+precisely when $m = 0$, the symmetric case---with the backward pass the one
+whose inflation reaches the binding arm.  A sample row ($s = 1$, $m = 0$):
+\begin{center}
+\begin{tabular}{lcccccc}
+\toprule
+$T$ & 8 & 12 & 16 & 20 & 24 & 32 \\
+\midrule
+$k_C$ & 12 & 20 & 28 & 36 & 44 & 60 \\
+$k_{\mathrm{exact}}$ & 21 & 33 & 45 & 57 & 69 & 93 \\
+\bottomrule
+\end{tabular}
+\end{center}
+Nothing here is proved; the boundary any proof must reproduce is pinned in
+the accompanying test suite, as the test
+\texttt{test\_k\_C\_boundary\_profile} in
+\texttt{tests/test\_proof\_lemmas.py}.
