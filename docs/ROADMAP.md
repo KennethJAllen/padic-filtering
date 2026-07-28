@@ -5,8 +5,8 @@ line of it. The mathematics is in `NOTE.md`; the numerical record and the
 generalisation targets are in `THEOREM.md` §7–§8. This file is the plan only.
 
 Everything in the original specification is built and green: `uv run pytest`
-(215 tests, ~5 s) and `uv run python experiments/run_all.py` (10 experiments,
-~230 s). Theorems A, B′ and C are proved.
+(237 tests, ~7 s) and `uv run python experiments/run_all.py` (13 experiments,
+~8 min). Theorems A, B′ and C are proved.
 
 ## Priorities
 

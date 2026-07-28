@@ -74,7 +74,7 @@ for a smoother to recover. That is asserted, not assumed — see
 ## Running it
 
 ```bash
-uv run pytest                          # 215 tests, ~5s
+uv run pytest                          # 237 tests, ~7s
 uv run python experiments/run_all.py   # every experiment; figures + JSON in results/
 uv run python review_checks.py         # the original review numbers
 ```
@@ -162,7 +162,7 @@ padic_filtering/
                     exactness test, inflation, precision floor
   probabilistic.py  exact posteriors over the depth-k p-ary tree (1D)
 experiments/        one script per §5 experiment + headline plots
-tests/              215 tests; HNF/SNF bugs are silent, so they are not
+tests/              237 tests; HNF/SNF bugs are silent, so they are not
                     optional; test_proof_lemmas.py pins every identity the
                     proofs in docs/NOTE.md use as an exact numerical
                     assertion, and test_cone_axioms.py checks the same law on
