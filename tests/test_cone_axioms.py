@@ -296,6 +296,62 @@ def test_admissible_matrices_all_have_companion_valuations(p, s, m):
         assert vp(J[1][1], p) == -s
         assert vp(J[0][0], p) > -s
         assert vp(J[1][0], p) == m
+        # Sharper than Lemma 6.2 as first stated: (H2) pins v(J_00) not just
+        # above -s but at >= s+m, because v(J_01 J_10) = m exactly, so
+        # v(J_00 J_11) = v(J_00) - s < m would force v(det) < m.  This is the
+        # fact Lemma 6.4's base cases actually consume (see the test below).
+        assert J[0][0] == 0 or vp(J[0][0], p) >= s + m
+
+
+@pytest.mark.parametrize("p,s,m", REGIMES)
+def test_h2_kills_the_intermediate_v_a_range(p, s, m):
+    """Matrices with ``-s < v(J_00) < s+m`` satisfy Lemma 6.2's stated shape
+    yet are *not* admissible: their determinant has valuation ``v(J_00) - s``,
+    which is ``< m``, so (H2) fails.  Constructive counterpart of the sharp
+    ``v(J_00) >= s+m`` assertion above: the range Lemma 6.2 leaves open is
+    empty, for every integer valuation in it, in every regime.
+    """
+    rng = random.Random(99 + p * 100 + s * 10 + m)
+    for va in range(-s + 1, s + m):
+        J = ((F(p) ** va * _unit(rng, p), F(_unit(rng, p))),
+             (F(p) ** m * _unit(rng, p), F(p) ** -s * _unit(rng, p)))
+        det = J[0][0] * J[1][1] - J[0][1] * J[1][0]
+        assert vp(det, p) == va - s < m
+        assert not hypotheses_hold(J, p, s, m, rng)
+
+
+@pytest.mark.parametrize("p,s,m", REGIMES)
+def test_boundary_v_a_sequences_satisfy_law_and_projections(p, s, m):
+    """Admissible sequences with ``v(J_00) = s+m`` exactly -- the boundary the
+    sharpened Lemma 6.2 allows and Henon (``J_00 = 0``) never exercises.
+
+    This is the case Lemma 6.4's original base-case citation missed: the top
+    row of ``M_1`` is ``(J_00, J_01)`` with valuation ``min(v(J_00), 0)``, so
+    the claimed ``-s(t-1)`` needs ``v(J_00) >= 0``, and the bottom row of
+    ``N_1`` needs ``v(J_00) >= m``; ``v(J_00) > -s`` alone gives neither.
+    With the sharp bound both hold, and the four-divisor law and all four
+    projection exponents are verified here on the boundary matrices.
+    """
+    rng = random.Random(4242 + p * 100 + s * 10 + m)
+    k = 7
+    Js = []
+    while len(Js) < T:
+        J = ((F(p) ** (s + m) * _unit(rng, p), F(_unit(rng, p))),
+             (F(p) ** m * _unit(rng, p), F(p) ** -s * _unit(rng, p)))
+        det = J[0][0] * J[1][1] - J[0][1] * J[1][0]
+        if vp(det, p) == m and hypotheses_hold(J, p, s, m, rng):
+            Js.append(J)
+    assert all(vp(J[0][0], p) == s + m for J in Js)
+    assert_four_divisor_law(p, Js, k, T, s, m)
+    fwd, bwd = passes(p, Js, k, T)
+    assert [fwd[t].x_projection_exponent() for t in range(1, T + 1)] == \
+        [k - s * (t - 1) for t in range(1, T + 1)]
+    assert [fwd[t].y_projection_exponent() for t in range(1, T + 1)] == \
+        [k - s * t for t in range(1, T + 1)]
+    assert [bwd[T - j].x_projection_exponent() for j in range(1, T + 1)] == \
+        [k - (s + m) * j for j in range(1, T + 1)]
+    assert [bwd[T - j].y_projection_exponent() for j in range(1, T + 1)] == \
+        [k - (s + m) * (j - 1) for j in range(1, T + 1)]
 
 
 @pytest.mark.parametrize("p,s,m", REGIMES)
