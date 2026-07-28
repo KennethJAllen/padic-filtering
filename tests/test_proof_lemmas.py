@@ -397,3 +397,36 @@ def test_prop_4_4_also_holds_in_the_attractor_region(k):
 
     bwd = run_backward(hen, perturb(truth[n], H0, random.Random(2)), H0, truth, n)
     assert n - bwd.first_inflation == k // (3 * s + 2 * m) + 2
+
+
+@pytest.mark.parametrize("c,delta,m", [(F(-2), F(-9), 2), (F(-5), F(-27), 3)])
+@pytest.mark.parametrize("k", [24, 36])
+def test_prop_4_4_at_s_0_with_m_2_and_3(c, delta, m, k):
+    """Prop 4.4's thresholds at ``s = 0`` beyond the historical ``m = 1`` case.
+
+    The test above covers only ``ATTRACTOR_3ADIC`` (``m = 1``); the historical
+    coverage trap (DEVELOPMENT.md) says to check every claim at ``m = 2`` as
+    well.  These regimes are not ADP-certified attractors -- the hypothesis
+    being exercised is 0-admissibility of the orbit (``v(x_t) = v(y_t) = 0``,
+    tangency-free), which is asserted below, not the region's dynamics.
+
+    ``k`` must be comfortably above ``4m``: at ``s = 0`` the precision floor is
+    ``d1 >= 0``, and for small ``k`` the backward pass falls through the floor
+    (``PrecisionExhausted``) at the same step that would first inflate, so the
+    threshold is unobservable rather than wrong.
+    """
+    from padic_filtering.precision import perturb, run_backward, run_forward
+
+    hen = Henon.from_c(3, c, delta)
+    s, p = hen.s, hen.p
+    assert (s, hen.m, hen.region) == (0, m, "H+_II")
+    n = 4 * k + 20
+    truth = hen.orbit((F(1), F(1)), n, prec=500)
+    assert all(vp(x, p) == 0 and vp(y, p) == 0 for x, y in truth)
+    H0 = Lattice.ball(p, k)
+
+    fwd = run_forward(hen, perturb(truth[0], H0, random.Random(1)), H0, truth, n)
+    assert fwd.first_inflation == (k - m) // (3 * s + m) + 2
+
+    bwd = run_backward(hen, perturb(truth[n], H0, random.Random(2)), H0, truth, n)
+    assert n - bwd.first_inflation == k // (3 * s + 2 * m) + 2
