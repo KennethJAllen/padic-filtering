@@ -79,6 +79,7 @@ def save(fig, name: str) -> Path:
     RESULTS.mkdir(exist_ok=True)
     path = RESULTS / f"{name}.png"
     fig.savefig(path, bbox_inches="tight")
+    fig.savefig(RESULTS / f"{name}.pdf", bbox_inches="tight")
     plt.close(fig)
     return path
 
